@@ -713,6 +713,16 @@ i[class^="i-"]{display:inline-block;width:1.15em;height:1.15em;flex:none;vertica
 .la-ayuda b { font-weight: 650; }
 .seg.seg-sm button { padding: 5px 10px; font-size: .82rem; }
 
+/* ---------- eliminar alumnado ---------- */
+.btn-peligro { color: var(--bad); }
+.btn-peligro:hover { background: var(--bad-soft); border-color: var(--bad); }
+.sin-clase { color: var(--warn); font-weight: 650; }
+.ev-lista { max-height: 52vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.ev-it { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ev-it:last-child { border-bottom: 0; } .ev-it:hover { background: var(--panel2); }
+.ev-it input { width: 18px; height: 18px; flex: none; } .ev-it .t { display: flex; flex-direction: column; line-height: 1.25; } .ev-it small { color: var(--muted); }
+.ev-it:has(input:checked) { background: var(--bad-soft); }
+
 </style>
 </head>
 <body>
@@ -783,7 +793,7 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
    - Cada registro lleva id + ts (fecha de modificación) para poder
      FUSIONAR copias de distintos dispositivos (PC / tablet).
    ===================================================================== */
-const APP_VERSION = '1.8';
+const APP_VERSION = '1.9';
 /* ES_WEB: la app se sirve desde una web (versión tablet / PWA). En el PC se abre como archivo (file://). */
 const ES_WEB = /^https?:$/.test(location.protocol);
 const TACTIL = window.matchMedia ? matchMedia('(pointer: coarse)').matches : false;
@@ -1270,7 +1280,7 @@ function separarNombre(t) {
   return { ap: '', no: t, dudoso: true };
 }
 function siguienteIdAuto() {
-  let max = 0; live('alumnos').forEach(a => { const m = /^A(\d+)$/.exec(a.id); if (m) max = Math.max(max, Number(m[1])); });
+  let max = 0; Object.values(S.alumnos).forEach(a => { const m = /^A(\d+)$/.exec(a.id); if (m) max = Math.max(max, Number(m[1])); });
   return 'A' + String(max + 1).padStart(3, '0');
 }
 function buscarClase(nombre) { const n = norm(nombre); return live('clases').find(c => norm(c.nombre) === n) || null; }
@@ -2116,19 +2126,21 @@ function exportarAnotaciones(per) {
 VIEWS.alumnado = m => {
   const cl = claseActual(), soloClase = UI.sub.alScope !== 'todos' && cl;
   const lista = soloClase ? alumnosDe(cl.id) : live('alumnos').sort(cmpAl);
+  const enAlgunaClase = new Set(clases().flatMap(c => alumnosDe(c.id).map(x => x.id)));
   const q = norm(UI.sub.alQ || '');
   const vis = lista.filter(a => !q || norm(`${a.nombre} ${a.apellidos} ${a.grupo} ${a.id}`).includes(q));
   if (!vis.find(a => a.id === UI.sub.alId) && !(UI.sub.alId && get('alumnos', UI.sub.alId))) UI.sub.alId = vis[0] ? vis[0].id : null;
   const a = get('alumnos', UI.sub.alId);
   m.innerHTML = `<div class="split"><div>
-    <div class="btn-row" style="margin-bottom:8px"><div class="seg">${cl ? `<button data-sc="clase" class="${soloClase ? 'on' : ''}">Esta clase</button>` : ''}<button data-sc="todos" class="${!soloClase ? 'on' : ''}">Todos</button></div><button class="btn small" id="alNuevo"><i class=i-plus></i> Alumno</button>${cl ? '<button class="btn small" id="alFotos"><i class=i-camera></i> Fotos de la clase</button>' : ''}</div>
+    <div class="btn-row" style="margin-bottom:8px"><div class="seg">${cl ? `<button data-sc="clase" class="${soloClase ? 'on' : ''}">Esta clase</button>` : ''}<button data-sc="todos" class="${!soloClase ? 'on' : ''}">Todos</button></div><button class="btn small" id="alNuevo"><i class=i-plus></i> Alumno</button><button class="btn small ghost btn-peligro" id="alBorrar" title="Eliminar varios alumnos a la vez"><i class=i-trash></i> Eliminar varios</button>${cl ? '<button class="btn small" id="alFotos"><i class=i-camera></i> Fotos de la clase</button>' : ''}</div>
     <input type="search" id="alQ" placeholder="Buscar…" value="${esc(UI.sub.alQ || '')}" style="width:100%;margin-bottom:8px">
-    <div class="list" id="alList">${vis.map(x => `<div class="list-item ${x.id === UI.sub.alId ? 'on' : ''}" data-id="${x.id}">${fotoHTML(x, 'sm')}<div class="t">${esc(nombreLista(x))}<small>${esc(x.grupo || '')}${x.baja ? ' · baja' : ''}</small></div>${x.neae ? '<span class="neae-dot">NEAE</span>' : ''}</div>`).join('') || '<p class="muted" style="padding:12px">Sin resultados</p>'}</div>
+    <div class="list" id="alList">${vis.map(x => `<div class="list-item ${x.id === UI.sub.alId ? 'on' : ''}" data-id="${x.id}">${fotoHTML(x, 'sm')}<div class="t">${esc(nombreLista(x))}<small>${esc(x.grupo || '')}${x.baja ? ' · baja' : ''}${!soloClase && !enAlgunaClase.has(x.id) ? ' · <span class="sin-clase">sin clase</span>' : ''}</small></div>${x.neae ? '<span class="neae-dot">NEAE</span>' : ''}</div>`).join('') || '<p class="muted" style="padding:12px">Sin resultados</p>'}</div>
   </div><div id="ficha">${a ? '' : '<div class="card empty"><div class="big"><i class=i-user></i></div>Selecciona un alumno</div>'}</div></div>`;
   $$('[data-sc]', m).forEach(b => b.onclick = () => { UI.sub.alScope = b.dataset.sc; render(); });
   $('#alQ').oninput = debounce(e => { UI.sub.alQ = e.target.value; render(); const i = $('#alQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250);
   $('#alList').onclick = e => { const it = e.target.closest('.list-item'); if (it) { UI.sub.alId = it.dataset.id; render(); } };
   $('#alNuevo').onclick = () => editarAlumno(null);
+  $('#alBorrar').onclick = () => eliminarVarios();
   if ($('#alFotos')) $('#alFotos').onclick = () => sesionFotos(cl);
   if (a) renderFicha($('#ficha'), a);
 };
@@ -2143,7 +2155,7 @@ function renderFicha(box, a) {
     <div class="info"><h2>${esc(nombreAl(a))}</h2><div class="btn-row"><span class="badge">${esc(a.grupo || 'sin grupo')}</span>${a.neae ? '<span class="badge info">NEAE</span>' : ''}${a.baja ? '<span class="badge bad">Baja</span>' : ''}<span class="small muted">ID ${esc(a.id)}</span></div>
     <p class="small muted" style="margin-top:6px">${cls.map(c => esc(c.nombre)).join(' · ') || 'No está en ninguna de tus clases'}</p>
     <div class="btn-row"><button class="btn small" id="fFoto"><i class=i-image></i> Foto</button><button class="btn small" id="fCam"><i class=i-camera></i> Cámara</button>${interna ? '<button class="btn small ghost" id="fQuitar">Quitar foto</button>' : ''}<button class="btn small" id="fEdit"><i class=i-edit></i> Datos</button></div></div>
-    <div class="btn-row" style="flex-direction:column;align-items:stretch"><button class="btn primary" id="fMsg"><i class=i-mail></i> Mensaje a la familia</button><button class="btn" id="fInf"><i class=i-file></i> Informe para reunión</button></div></div></div>
+    <div class="btn-row" style="flex-direction:column;align-items:stretch"><button class="btn primary" id="fMsg"><i class=i-mail></i> Mensaje a la familia</button><button class="btn" id="fInf"><i class=i-file></i> Informe para reunión</button><button class="btn ghost btn-peligro" id="fDel"><i class=i-trash></i> Eliminar alumno</button></div></div></div>
   <div class="btn-row" style="margin-bottom:10px"><span class="lbl muted small">Periodo</span>${evalSelectHTML('fEv', evId)}</div>
   <div class="cards">
     <div class="card"><h3><i class=i-phone></i> Contacto familiar</h3>${fam(a.fam1) + fam(a.fam2) || '<p class="muted">Sin datos de contacto.</p>'}<p class="small muted">Idioma preferido: ${a.idioma === 'gal' ? 'gallego' : 'castellano'}</p></div>
@@ -2165,6 +2177,7 @@ function renderFicha(box, a) {
   $('#fEdit').onclick = () => editarAlumno(a);
   $('#fMsg').onclick = () => { const c = cls[0]; if (c && !cls.some(x => x.id === UI.claseId)) UI.claseId = c.id; go('familias', { dest: [a.id], msgs: null }); };
   $('#fInf').onclick = () => go('informes', { repTipo: 'alumno', repAl: a.id });
+  $('#fDel').onclick = () => confirmarEliminar([a.id]);
   $('#fPriv').oninput = debounce(e => { put('alumnos', Object.assign({}, get('alumnos', a.id), { privadas: e.target.value })); $('#fPrivSt').textContent = 'Guardado ' + nowTime(); }, 600);
   $('#fReu').onclick = () => modal({
     title: '<i class=i-users></i> Registrar reunión', body: `<label class="fld"><span>Fecha</span><input type="date" id="rF" value="${UI.fecha}"></label><label class="fld"><span>Asistentes</span><input type="text" id="rA" placeholder="Ej.: madre, tutora"></label><label class="fld"><span>Acuerdos</span><textarea id="rT"></textarea></label>`,
@@ -3994,6 +4007,77 @@ async function gestionarTareas(cl) {
     }
   });
   if (UI.view === 'programacion') render();
+}
+
+/* ============================ ELIMINAR ALUMNADO ============================
+   Borra al alumno y todo lo suyo: faltas, anotaciones, notas, mensajes, reuniones y foto.
+   Se puede deshacer justo después. El borrado viaja en las copias: al fusionar una copia
+   en el otro dispositivo, el alumno también desaparece allí. */
+function datosDeAlumnos(ids) {
+  const set = new Set(ids), n = {};
+  for (const c of ['asistencia', 'anotaciones', 'notas', 'finales', 'mensajes', 'reuniones']) n[c] = live(c).filter(x => set.has(x.alumnoId)).length;
+  n.fotos = ids.filter(id => S.fotos[id] && !S.fotos[id].del).length;
+  return n;
+}
+function eliminarAlumnos(ids) {
+  const set = new Set(ids), copia = [];
+  const quitar = (c, id) => { const r = S[c][id]; if (r && !r.del) { copia.push([c, r]); del(c, id); } };
+  ids.forEach(id => { quitar('alumnos', id); quitar('fotos', id); delete fotoCache[id]; });
+  for (const c of ['asistencia', 'anotaciones', 'notas', 'finales', 'mensajes', 'reuniones']) live(c).filter(x => set.has(x.alumnoId)).forEach(x => quitar(c, x.id));
+  live('clases').filter(c => (c.alumnos || []).some(i => set.has(i))).forEach(c => { copia.push(['clases', c]); put('clases', Object.assign({}, c, { alumnos: c.alumnos.filter(i => !set.has(i)) })); });
+  live('eventos').filter(e => set.has(e.alumnoId)).forEach(e => { copia.push(['eventos', e]); put('eventos', Object.assign({}, e, { alumnoId: '' })); });
+  flush(); return copia;
+}
+async function confirmarEliminar(ids) {
+  if (!ids.length) return false;
+  const n = datosDeAlumnos(ids), uno = ids.length === 1 ? get('alumnos', ids[0]) : null;
+  const pl = (k, uno, varios) => [k, k === 1 ? uno : varios];
+  const partes = [pl(n.asistencia, 'registro de lista', 'registros de lista'), pl(n.anotaciones, 'anotación', 'anotaciones'), pl(n.notas + n.finales, 'nota', 'notas'), pl(n.mensajes, 'mensaje', 'mensajes'), pl(n.reuniones, 'reunión', 'reuniones'), pl(n.fotos, 'foto', 'fotos')].filter(x => x[0]);
+  const quien = uno ? `a <b>${esc(nombreAl(uno))}</b>` : `a <b>${ids.length} alumnos</b>`;
+  const ok = await modal({
+    title: '<i class=i-trash></i> Eliminar ' + (uno ? 'alumno' : 'alumnado'),
+    body: `<p>Vas a eliminar ${quien}${partes.length ? ' junto con ' + partes.map(([k, t]) => `${k} ${t}`).join(', ') : ', que no tiene datos registrados'}.</p>
+      ${uno && !uno.baja ? '<p class="small muted">Si solo se ha ido del centro y quieres conservar su historial, es mejor marcarlo como <b>baja</b> en «Datos».</p>' : ''}
+      <p class="small muted">Podrás deshacerlo justo después. Cuando fusiones tu próxima copia en el otro dispositivo, también desaparecerá allí.</p>`,
+    buttons: [{ label: 'Cancelar', value: false }, { label: uno ? 'Eliminar alumno' : `Eliminar ${ids.length} alumnos`, cls: 'danger', value: true }]
+  });
+  if (!ok) return false;
+  const copia = eliminarAlumnos(ids);
+  if (UI.sub.alId && ids.includes(UI.sub.alId)) UI.sub.alId = null;
+  render();
+  toast(uno ? `${esc(nombreAl(uno))} eliminado` : `${ids.length} alumnos eliminados`, 'ok', { label: 'Deshacer', fn: () => { copia.forEach(([c, r]) => put(c, Object.assign({}, r))); flush(); render(); toast('Recuperado', 'ok', null, 1800); } }, 9000);
+  return true;
+}
+// Eliminar varios: casillas, con atajos para marcar los que no están en ninguna clase o un grupo entero
+async function eliminarVarios() {
+  const todos = live('alumnos').sort(cmpAl);
+  if (!todos.length) { toast('No hay alumnado', 'err'); return; }
+  const enClase = new Set(clases().flatMap(c => alumnosDe(c.id).map(x => x.id)));
+  const sinClase = todos.filter(a => !enClase.has(a.id)), bajas = todos.filter(a => a.baja);
+  const grs = [...new Set(todos.map(a => a.grupo || ''))].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+  const sel = new Set();
+  let ids = null;
+  await modal({
+    title: '<i class=i-trash></i> Eliminar varios alumnos', wide: true,
+    body: `<p class="small muted" style="margin-top:0">Marca los alumnos que quieres eliminar. Se borran con todos sus datos (faltas, anotaciones, notas, mensajes y foto).</p>
+      <div class="btn-row" style="margin-bottom:8px"><span class="small muted">Marcar:</span>
+        <button class="btn small" data-mk="sin">Sin clase (${sinClase.length})</button>${bajas.length ? `<button class="btn small" data-mk="baja">De baja (${bajas.length})</button>` : ''}
+        <select id="evGr" class="small"><option value="">Un grupo entero…</option>${grs.map(g => `<option value="${esc(g)}">${esc(g || 'Sin grupo')} (${todos.filter(a => (a.grupo || '') === g).length})</option>`).join('')}</select>
+        <button class="btn small ghost" data-mk="nada">Ninguno</button><span class="sp"></span><input type="search" id="evQ" placeholder="Buscar…" style="width:180px"></div>
+      <div class="ev-lista" id="evL">${todos.map(a => `<label class="ev-it" data-id="${a.id}" data-q="${esc(norm(nombreAl(a) + ' ' + (a.grupo || '') + ' ' + a.id))}"><input type="checkbox" value="${a.id}">${fotoHTML(a, 'sm')}<span class="t">${esc(nombreLista(a))}<small>${esc(a.grupo || 'sin grupo')}${a.baja ? ' · baja' : ''}${enClase.has(a.id) ? ' · ' + esc(clasesDeAlumno(a.id).map(c => c.nombre).join(', ')) : ' · <span class="sin-clase">sin clase</span>'}</small></span></label>`).join('')}</div>`,
+    buttons: [{ label: 'Cancelar', value: 'no' }, { label: 'Eliminar 0 alumnos', cls: 'danger', value: 'si' }],
+    onOpen: w => {
+      const bt = w.querySelector('.modal-f .btn.danger');
+      const upd = () => { $$('#evL input', w).forEach(i => i.checked = sel.has(i.value)); bt.textContent = `Eliminar ${sel.size} alumno${sel.size === 1 ? '' : 's'}`; bt.disabled = !sel.size; };
+      upd();
+      $('#evL', w).addEventListener('change', e => { const i = e.target; if (i.type !== 'checkbox') return; i.checked ? sel.add(i.value) : sel.delete(i.value); upd(); });
+      $$('[data-mk]', w).forEach(b => b.onclick = () => { const k = b.dataset.mk; if (k === 'nada') sel.clear(); else (k === 'sin' ? sinClase : bajas).forEach(a => sel.add(a.id)); upd(); });
+      $('#evGr', w).onchange = e => { const g = e.target.value; if (e.target.selectedIndex) todos.filter(a => (a.grupo || '') === g).forEach(a => sel.add(a.id)); e.target.selectedIndex = 0; upd(); };
+      $('#evQ', w).oninput = e => { const q = norm(e.target.value); $$('#evL .ev-it', w).forEach(x => x.style.display = !q || x.dataset.q.includes(q) ? '' : 'none'); };
+      bt.addEventListener('click', () => { ids = [...sel]; }, true);
+    }
+  });
+  if (ids && ids.length) await confirmarEliminar(ids);
 }
 
 </script>
