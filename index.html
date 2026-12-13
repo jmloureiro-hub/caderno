@@ -723,6 +723,37 @@ i[class^="i-"]{display:inline-block;width:1.15em;height:1.15em;flex:none;vertica
 .ev-it input { width: 18px; height: 18px; flex: none; } .ev-it .t { display: flex; flex-direction: column; line-height: 1.25; } .ev-it small { color: var(--muted); }
 .ev-it:has(input:checked) { background: var(--bad-soft); }
 
+/* ---------- aviso de perfil (app vacía) ---------- */
+.aviso-perfil-card { display: flex; gap: 12px; align-items: flex-start; border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); background: var(--warn-soft); margin-bottom: 16px; }
+.aviso-perfil-card > i { color: var(--warn); font-size: 1.3rem; margin-top: 2px; flex: none; }
+.aviso-perfil-card .btn { margin-left: 6px; }
+.pasos-perfil { padding-left: 1.3em; margin: 8px 0; } .pasos-perfil li { margin: 4px 0; }
+
+/* ---------- Ajustes: tipos de horas ---------- */
+.subs-h { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.subs-t { font-weight: 650; display: inline-flex; align-items: center; gap: 7px; padding-top: 5px; }
+.subs-t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ev); }
+.subs-l { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.subs-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-size: .88rem; }
+.subs-chip small { color: var(--muted); font-size: .74rem; }
+.subs-chip button { border: 0; background: none; cursor: pointer; color: var(--muted); width: 22px; height: 22px; border-radius: 50%; font-size: .8rem; }
+.subs-chip button:hover { background: var(--bad-soft); color: var(--bad); }
+.subs-add { display: inline-flex; gap: 4px; } .subs-add input { width: 170px; padding: 4px 8px; }
+@media (max-width: 620px) { .subs-h { grid-template-columns: 1fr; } }
+
+/* ---------- Informes › Exportar a Excel ---------- */
+.exp-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+.exp h3 { margin: 0 0 8px; }
+.exp-l { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; max-height: 420px; overflow: auto; }
+.exp-it { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.exp-it:last-child { border-bottom: 0; } .exp-it:hover { background: var(--panel2); }
+.exp-it:has(input:checked) { background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+.exp-it input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.exp-it span { display: flex; flex-direction: column; line-height: 1.3; } .exp-it small { color: var(--muted); }
+.exp-pie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 820px) { .exp-cols { grid-template-columns: 1fr; } }
+.subs-chip:not(:has(button)) { padding-right: 10px; }
+
 </style>
 </head>
 <body>
@@ -793,7 +824,7 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
    - Cada registro lleva id + ts (fecha de modificación) para poder
      FUSIONAR copias de distintos dispositivos (PC / tablet).
    ===================================================================== */
-const APP_VERSION = '1.9';
+const APP_VERSION = '1.12';
 /* ES_WEB: la app se sirve desde una web (versión tablet / PWA). En el PC se abre como archivo (file://). */
 const ES_WEB = /^https?:$/.test(location.protocol);
 const TACTIL = window.matchMedia ? matchMedia('(pointer: coarse)').matches : false;
@@ -1368,7 +1399,7 @@ function importarLibro(wb) {
       if (tipo === 'lectiva' && !cn) continue;
       const c = tipo === 'lectiva' ? (buscarClase(cn) || crearClaseDesdeNombre(cn)) : null;
       const fr = txt(campo(r, 'Franja')) ? franjaDe(txt(campo(r, 'Franja')), dia) : null;
-      put('horario', { dia, franjaId: fr ? fr.id : '', inicio: fr ? fr.inicio : celdaHora(campo(r, 'Inicio', 'Hora inicio', 'Hora')), fin: fr ? fr.fin : celdaHora(campo(r, 'Fin', 'Hora fin')), tipo, claseId: c ? c.id : '', aula: c ? txt(campo(r, 'Aula', 'Aula o lugar')) : '', lugar: c ? '' : txt(campo(r, 'Aula o lugar', 'Lugar', 'Aula')), desc: c || TIPOS_HORA[tipo].subs.some(x => norm(x) === norm(txt(campo(r, 'Actividad', 'Descripción')))) ? '' : txt(campo(r, 'Actividad', 'Descripción', 'Clase')), subtipo: txt(campo(r, 'Subtipo')) || (c ? 'Clase' : (TIPOS_HORA[tipo].subs.find(x => norm(x) === norm(txt(campo(r, 'Actividad', 'Descripción')))) || '')) }); n++;
+      put('horario', { dia, franjaId: fr ? fr.id : '', inicio: fr ? fr.inicio : celdaHora(campo(r, 'Inicio', 'Hora inicio', 'Hora')), fin: fr ? fr.fin : celdaHora(campo(r, 'Fin', 'Hora fin')), tipo, claseId: c ? c.id : '', aula: c ? txt(campo(r, 'Aula', 'Aula o lugar')) : '', lugar: c ? '' : txt(campo(r, 'Aula o lugar', 'Lugar', 'Aula')), desc: c || subsHora(tipo).some(x => norm(x) === norm(txt(campo(r, 'Actividad', 'Descripción')))) ? '' : txt(campo(r, 'Actividad', 'Descripción', 'Clase')), subtipo: txt(campo(r, 'Subtipo')) || (c ? 'Clase' : (subsHora(tipo).find(x => norm(x) === norm(txt(campo(r, 'Actividad', 'Descripción')))) || '')) }); n++;
     }
     sincronizarHorario();
     res.push(`Horario: ${n} sesiones semanales`);
@@ -1674,16 +1705,36 @@ async function demoFlow() {
   cargarDemo(); await flush(); UI.claseId = null; toast('<i class=i-flask></i> Datos de ejemplo cargados (todo inventado)', 'ok'); render();
 }
 
+/* ---------- aviso al abrir sin datos ----------
+   Los datos viven en el navegador y en el perfil con el que se abre la app, no en el archivo.
+   Si se abre en otro perfil de Chrome (o en otro navegador) aparece vacía: hay que avisarlo. */
+const cuadernoNuevo = () => !Object.keys(S.alumnos).length && !live('clases').length; // nunca ha tenido alumnos aquí
+const TXT_PERFIL = ES_WEB
+  ? `<p>Los datos se guardan <b>en el navegador con el que abres la app</b>, no en internet. Si ya la usabas en esta tablet, comprueba que la abres desde <b>el mismo icono y el mismo navegador</b> de siempre.</p>`
+  : `<p>Los datos se guardan <b>en el perfil de Chrome con el que abres el archivo</b>, no dentro del archivo. Cada perfil (y cada navegador) tiene sus propios datos.</p>
+     <ol class="pasos-perfil"><li>Mira el icono de tu perfil, <b>arriba a la derecha</b> de esta ventana de Chrome.</li><li>Si no es el perfil en el que trabajas, cierra esta pestaña.</li><li>Abre una ventana del perfil correcto y <b>arrastra el archivo dentro</b>. Ahí estarán tus datos.</li></ol>`;
+async function avisoSinDatos() {
+  const r = await modal({
+    title: '<i class=i-alert></i> Este cuaderno está vacío',
+    body: `<div class="aviso-perfil"><p style="margin-top:0"><b>¿Ya usabas la app?</b> Entonces es muy probable que la hayas abierto ${ES_WEB ? 'desde otro navegador' : 'en <b>otro perfil de Chrome</b> o en otro navegador'}.</p>${TXT_PERFIL}<p class="small muted">Si no encuentras tus datos, puedes recuperarlos de tu última copia <code>.cuaderno</code>.</p></div>`,
+    buttons: [{ label: 'Restaurar una copia', value: 'rest' }, { label: 'Es la primera vez', value: 'primera' }, { label: 'Entendido', cls: 'primary', value: 'ok' }],
+    onOpen: w => setTimeout(() => w.querySelector('.modal-f .btn.primary').focus(), 60)
+  });
+  if (r === 'rest') restaurarFlow(false);
+}
+
 /* ============================ HOY ============================ */
 VIEWS.hoy = m => {
   if (!live('alumnos').length) {
     m.innerHTML = `<div class="view-h"><h2>Bienvenido a tu cuaderno de aula</h2></div>
+    ${cuadernoNuevo() ? `<div class="card aviso-perfil-card"><i class=i-alert></i><div><b>¿Ya usabas la app y no ves tus datos?</b> ${ES_WEB ? 'Ábrela desde el mismo icono y el mismo navegador de siempre.' : 'Probablemente estás en <b>otro perfil de Chrome</b> u otro navegador: mira el icono de perfil arriba a la derecha y abre el archivo en el perfil donde trabajas.'} <button class="btn small ghost" id="verAvisoPerfil">Más información</button></div></div>` : ''}
     <div class="cards">
       <div class="card"><h3>1 · Prepara tus datos</h3><p>Rellena la plantilla Excel: solo la hoja <b>Alumnado</b> es obligatoria. Las demás (clases, horario, evaluaciones…) se pueden completar después desde <b>Ajustes</b>.</p><button class="btn" data-act="plantilla"><i class=i-download></i> Descargar plantilla vacía</button></div>
-      <div class="card"><h3>2 · Carga el Excel</h3><p>Los datos se guardan <b>solo en este navegador</b>. La app no tiene acceso a internet.</p><button class="btn primary" data-act="importar"><i class=i-upload></i> Cargar Excel</button></div>
+      <div class="card"><h3>2 · Carga el Excel</h3><p>Los datos se guardan <b>solo en este navegador${ES_WEB ? '' : ' y en este perfil de Chrome'}</b>. La app no tiene acceso a internet.</p><button class="btn primary" data-act="importar"><i class=i-upload></i> Cargar Excel</button></div>
       <div class="card"><h3>3 · Fotos</h3>${ES_WEB ? '<p>Hazlas con la cámara de la tablet desde <b>Alumnado → Fotos de la clase</b>, o impórtalas desde Ajustes. Se guardan dentro de la app.</p>' : '<p>Deja una carpeta <code>fotos/</code> junto a este archivo con <code>ID.jpg</code> o <code>Apellidos_Nombre.jpg</code>. También puedes importarlas o hacerlas con la cámara desde la ficha.</p>'}</div>
       <div class="card"><h3>¿Solo quieres probar?</h3><p>Carga un grupo inventado con historial de faltas, notas y anotaciones.</p><div class="btn-row"><button class="btn" data-act="demo"><i class=i-flask></i> Datos de ejemplo</button><button class="btn ghost" data-act="restaurar"><i class=i-restore></i> Restaurar una copia</button></div></div>
     </div>`;
+    const vp = $('#verAvisoPerfil'); if (vp) vp.onclick = avisoSinDatos;
     return bindComunes(m);
   }
   const f = UI.fecha, ses = sesionesDia(f), fest = esFestivo(f), esHoy = f === todayStr(), ahora = nowTime();
@@ -1942,6 +1993,10 @@ function editarCategorias(cl) {
   });
 }
 function exportarNotas(cl, evId) {
+  const r = rango(evId), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoaNotas(cl, evId)), 'Notas');
+  XLSX.writeFile(wb, `notas_${norm(cl.nombre).replace(/ /g, '_')}_${norm(r.nombre).replace(/ /g, '_')}.xlsx`);
+}
+function aoaNotas(cl, evId) {
   const r = rango(evId), cats = categoriasDe(cl.id), acts = actividadesDe(cl.id, r.ini, r.fin), al = alumnosDe(cl.id);
   const colsCat = cats.flatMap(c => [...subcatsDe(c.id).map(s => ({ s, t: `${c.nombre} › ${s.nombre} ${s.peso}%` })), { c, t: `${c.nombre} ${c.peso}%` }]);
   const aoa = [['Apellidos', 'Nombre', ...acts.map(a => `${a.nombre} (${fmtShort(a.fecha)})`), ...colsCat.map(x => x.t), 'Media', 'Final']];
@@ -1949,8 +2004,7 @@ function exportarNotas(cl, evId) {
     const f = notaFinal(cl.id, evId, a.id);
     aoa.push([a.apellidos, a.nombre, ...acts.map(x => { const v = getNota(x.id, a.id); return x.tipo === 'num' ? (v === '' ? '' : Number(v)) : valorTexto(x, v); }), ...colsCat.map(x => { const v = x.s ? f.m.subs[x.s.id] : f.m.cats[x.c.id]; return v == null ? '' : Math.round(v * 100) / 100; }), f.calc == null ? '' : Math.round(f.calc * 100) / 100, f.valor == null ? '' : Math.round(f.valor * 100) / 100]);
   }
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Notas');
-  XLSX.writeFile(wb, `notas_${norm(cl.nombre).replace(/ /g, '_')}_${norm(r.nombre).replace(/ /g, '_')}.xlsx`);
+  return aoa;
 }
 
 /* =====================================================================
@@ -2339,9 +2393,9 @@ const REP_SECC = [['datos', 'Datos y contacto familiar', true], ['asis', 'Asiste
   ['neae', 'NEAE y medidas', false], ['priv', 'Notas privadas del profesor', false], ['acuerdos', 'Espacio para acuerdos y firmas', true]];
 VIEWS.informes = m => {
   const tipo = UI.sub.repTipo || 'alumno';
-  m.innerHTML = `<div class="view-h"><h2><i class=i-file></i> Informes</h2><div class="seg"><button data-t="alumno" class="${tipo === 'alumno' ? 'on' : ''}">Alumno · reunión con familia</button><button data-t="grupo" class="${tipo === 'grupo' ? 'on' : ''}">Grupo · sesión de evaluación</button></div></div><div id="repBox"></div>`;
+  m.innerHTML = `<div class="view-h"><h2><i class=i-file></i> Informes</h2><div class="seg"><button data-t="alumno" class="${tipo === 'alumno' ? 'on' : ''}">Alumno · reunión con familia</button><button data-t="grupo" class="${tipo === 'grupo' ? 'on' : ''}">Grupo · sesión de evaluación</button><button data-t="excel" class="${tipo === 'excel' ? 'on' : ''}">Exportar a Excel</button></div></div><div id="repBox"></div>`;
   $$('[data-t]', m).forEach(b => b.onclick = () => { UI.sub.repTipo = b.dataset.t; render(); });
-  tipo === 'alumno' ? informeAlumnoUI($('#repBox')) : informeGrupoUI($('#repBox'));
+  tipo === 'alumno' ? informeAlumnoUI($('#repBox')) : tipo === 'excel' ? exportarExcelUI($('#repBox')) : informeGrupoUI($('#repBox'));
 };
 function imprimir(html) { $('#printArea').innerHTML = html; setTimeout(() => window.print(), 250); }
 function informeAlumnoUI(box) {
@@ -2469,7 +2523,8 @@ VIEWS.config = m => {
       <p class="small muted"><b>Restaurar</b> reemplaza todo lo de este navegador. <b>Fusionar</b> combina con lo que ya hay (para juntar lo hecho en otro equipo o en la tablet): de cada dato se queda la versión más reciente.</p></div>
   </div>
   <div class="card" id="cfgClases"><h3><i class=i-book></i> Clases</h3><div id="cfClases"></div><button class="btn small" id="cfClaseNueva"><i class=i-plus></i> Nueva clase</button></div>
-  <div class="card" id="cfgHorario"><h3><i class=i-clock></i> Franjas horarias</h3><p class="small muted">Las franjas son las filas de tu horario. Si un día tiene otra hora (como la 6ª del lunes y martes), crea otra franja con el mismo nombre y marca solo esos días. Lo que tienes en cada franja se rellena en la pestaña <b>Horario</b>.</p><div id="cfHorario"></div><button class="btn small ghost" id="cfFranjasDef" style="margin-top:6px"><i class=i-restore></i> Volver a las franjas del centro</button></div>
+  <div class="card" id="cfgHorario"><h3><i class=i-clock></i> Franjas horarias</h3><p class="small muted">Las franjas son las filas de tu horario. Si un día tiene otra hora (como la 6ª del lunes y martes), crea otra franja con el mismo nombre y marca solo esos días. Lo que tienes en cada franja se rellena en la pestaña <b>Horario</b>.</p><div id="cfHorario"></div><button class="btn small ghost" id="cfFranjasDef" style="margin-top:6px"><i class=i-restore></i> Volver a las franjas del centro</button>
+    <h4 style="margin:18px 0 4px">Tipos de horas</h4><p class="small muted" style="margin-top:0">Lo que aparece en el desplegable «Tipo» al rellenar una hora del horario. Añade las tuyas (por ejemplo, «Plan lector» o «Equipo de normalización») o borra las que no uses.</p><div id="cfSubs"></div></div>
   <div class="card" id="cfgEval"><h3><i class=i-calendar></i> Evaluaciones</h3><div id="cfEval"></div></div><div class="card" id="cfgCal"><h3><i class=i-calendar></i> Calendario escolar</h3>
     <div class="form-grid" style="max-width:520px"><label class="fld"><span>Inicio de curso</span><input type="date" id="cfCurIni" value="${esc(c.cursoInicio || '')}"></label><label class="fld"><span>Fin de curso</span><input type="date" id="cfCurFin" value="${esc(c.cursoFin || '')}"></label></div>
     <p class="small muted">Precargado: Galicia 2026-27 (orden de la Xunta). El 5 de octubre y el 18 de mayo figuran como festivos locales: cámbialos por los de tu concello.</p>
@@ -2494,7 +2549,7 @@ VIEWS.config = m => {
     if (t !== 'BORRAR') return; COLLS.forEach(k => { S[k] = {}; markDirty(k); }); await flush(); asegurarDefectos(); UI.sub = {}; toast('Datos borrados'); go('hoy');
   };
   if (ES_WEB) infoApp();
-  tablaClases(); tablaFranjas(); tablaEval(); tablaFest(); tablaTipos();
+  tablaClases(); tablaFranjas(); tablaEval(); tablaFest(); tablaTipos(); tablaSubsHora();
   $('#cfFranjasDef', m).onclick = async () => {
     if (!await confirmDlg('Se sustituyen las franjas por las del centro (1ª a 6ª, recreo de 11:00 a 11:30 y, lunes y martes, recreo corto y 7ª). Lo que tengas en el horario se recoloca por su hora de inicio.', 'Restablecer')) return;
     live('franjas').forEach(x => del('franjas', x.id)); crearFranjasDefecto(); sincronizarHorario(); await flush(); render();
@@ -2683,6 +2738,7 @@ function aplicarTema() { document.documentElement.dataset.theme = cfg().tema; }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; if (UI.view === 'config') infoApp(); });
   if (Store.mode === 'ls') toast('<i class=i-alert></i> Este navegador no permite la base de datos local: usa Chrome o Edge para más capacidad.', 'err', null, 8000);
   render();
+  if (cuadernoNuevo()) avisoSinDatos();
 })();
 
 /* ============================ CALENDARIO ============================
@@ -3579,10 +3635,17 @@ async function dictarSesion(cl, f0) {
 const TIPOS_HORA = {
   lectiva: { t: 'Lectiva', c: '#1f4fa8', subs: ['Clase', 'Tutoría con el grupo', 'Apoyo o desdoble'] },
   guardia: { t: 'Guardia', c: '#a0610b', subs: ['Guardia de aula', 'Guardia de recreo', 'Guardia de biblioteca', 'Guardia de transporte'] },
-  complementaria: { t: 'Complementaria', c: '#0f7c80', subs: ['Reunión de departamento', 'Atención a familias', 'CCP', 'Coordinación', 'Preparación de materiales', 'Otra'] },
-  cargo: { t: 'Cargo', c: '#7b3fa0', subs: ['Jefatura de departamento', 'Tutoría', 'Coordinación', 'Otro'] }
+  complementaria: { t: 'Complementaria', c: '#0f7c80', subs: ['Reunión de departamento', 'Atención a familias', 'CCP', 'Coordinación', 'Preparación de materiales'] },
+  cargo: { t: 'Cargo', c: '#7b3fa0', subs: ['Jefatura de departamento', 'Tutoría', 'Coordinación'] }
 };
 const tipoHora = h => TIPOS_HORA[h && h.tipo] ? h.tipo : 'lectiva';
+// subtipos de cada tipo de hora: los del centro por defecto, editables en Ajustes (y ampliables desde el horario)
+const subsHora = t => { const l = (cfg().subsHora || {})[t]; return Array.isArray(l) && l.length ? l : TIPOS_HORA[t].subs; };
+function anadirSubHora(t, nombre) {
+  nombre = String(nombre || '').trim(); if (!nombre) return;
+  const l = subsHora(t); if (l.some(x => norm(x) === norm(nombre))) return;
+  setCfg({ subsHora: Object.assign({}, cfg().subsHora || {}, { [t]: [...l, nombre] }) });
+}
 // franjas del IES (editables en Ajustes)
 const FRANJAS_DEF = [
   ['1ª', 'sesion', '08:30', '09:20', [1, 2, 3, 4, 5]], ['2ª', 'sesion', '09:20', '10:10', [1, 2, 3, 4, 5]], ['3ª', 'sesion', '10:10', '11:00', [1, 2, 3, 4, 5]],
@@ -3649,7 +3712,8 @@ async function horaDialog({ dia, nombreFranja, fecha = null }) {
   const cs = clases(), cl = claseActual();
   let tipo = actual ? tipoHora(actual) : (fr.tipo === 'recreo' ? 'guardia' : 'lectiva');
   const otrosDias = [1, 2, 3, 4, 5].filter(x => x !== d && franjaDe(nombreFranja, x));
-  const subOpts = (t, sel) => TIPOS_HORA[t].subs.map(s => `<option ${s === sel ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  const subOpts = (t, sel) => { const l = subsHora(t); return (sel && !l.includes(sel) ? [sel, ...l] : l).map(s => `<option ${s === sel ? 'selected' : ''}>${esc(s)}</option>`).join('') + `<option value="__otra">＋ Otra (escribir)…</option>`; };
+  const subOtra = `<label class="fld hidden" id="hSubOtraBox"><span>¿Cuál?</span><input type="text" id="hSubOtra" placeholder="Escribe el tipo; se añade a tu lista"></label>`;
   const titulo = fecha ? `${fmtLong(fecha).replace(/^./, x => x.toUpperCase())} · ${fr.nombre}` : `${DIAS[d]} · ${fr.nombre}`;
   const r = await modal({
     title: `<i class=i-clock></i> ${esc(titulo)} <span class="muted small">${esc(fr.inicio)}–${esc(fr.fin)}</span>`,
@@ -3671,7 +3735,9 @@ async function horaDialog({ dia, nombreFranja, fecha = null }) {
         $('#hClase', w).insertAdjacentHTML('beforeend', `<option value="${nc.id}">`); $('#hClase', w).value = nc.id;
         if (!alumnosDe(nc.id).length) toast(`Clase «${esc(nombre)}» creada. No hay alumnos del grupo ${esc(g)}: añádelos en la hoja Alumnado o en Ajustes.`);
       }
-      const datos = t === 'libre' ? { tipo: 'libre', nota: v('#hNota') } : { tipo: t, subtipo: v('#hSub'), claseId: t === 'lectiva' ? v('#hClase') : '', aula: t === 'lectiva' ? v('#hAula') : '', lugar: t !== 'lectiva' ? v('#hLugar') : '', desc: t !== 'lectiva' ? v('#hDesc') : '', nota: fecha ? v('#hNota') : '' };
+      let sub = v('#hSub');
+      if (sub === '__otra') { sub = v('#hSubOtra'); if (!sub) { toast('Escribe el tipo de hora', 'err'); $('#hSubOtra', w).focus(); return false; } anadirSubHora(t, sub); }
+      const datos = t === 'libre' ? { tipo: 'libre', nota: v('#hNota') } : { tipo: t, subtipo: sub, claseId: t === 'lectiva' ? v('#hClase') : '', aula: t === 'lectiva' ? v('#hAula') : '', lugar: t !== 'lectiva' ? v('#hLugar') : '', desc: t !== 'lectiva' ? v('#hDesc') : '', nota: fecha ? v('#hNota') : '' };
       if (fecha) put('cambiosHorario', Object.assign({}, cambio || {}, datos, { fecha, franjaId: fr.id, inicio: fr.inicio, fin: fr.fin }));
       else {
         const dias = [d, ...[...w.querySelectorAll('[data-rep][aria-pressed="true"]')].map(b => Number(b.dataset.rep))];
@@ -3690,14 +3756,14 @@ async function horaDialog({ dia, nombreFranja, fecha = null }) {
         $('#hCampos', w).innerHTML = t === 'libre' ? nota
           : t === 'lectiva' ? `<label class="fld"><span>Grupo y materia</span><select id="hClase"><option value="">Elige…</option>${cs.map(c => `<option value="${c.id}" ${(a ? a.claseId : cl && cl.id) === c.id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}<option value="__nueva">＋ Nueva clase (otro grupo o materia)…</option></select></label>
               <div class="form-grid hidden" id="hNueva" style="grid-column:1/-1"><label class="fld"><span>Grupo</span><input type="text" id="hNG" list="hGrupos" placeholder="2ºB"><datalist id="hGrupos">${grupos().map(g => `<option value="${esc(g)}">`).join('')}</datalist></label><label class="fld"><span>Materia</span><input type="text" id="hNM" placeholder="Tecnoloxía"></label><p class="small muted" style="grid-column:1/-1;margin:0">Se crea la clase con el alumnado de ese grupo (según la hoja Alumnado). Tendrá su propia programación de aula.</p></div>
-              <label class="fld"><span>Tipo</span><select id="hSub">${subOpts(t, a && a.subtipo)}</select></label>
+              <label class="fld"><span>Tipo</span><select id="hSub">${subOpts(t, a && a.subtipo)}</select></label>${subOtra}
               <label class="fld" style="grid-column:1/-1"><span>Aula (opcional)</span><input type="text" id="hAula" value="${esc(a ? a.aula || '' : '')}" placeholder="Taller, Aula 12…"></label>${nota}`
-          : `<label class="fld"><span>Tipo</span><select id="hSub">${subOpts(t, a ? a.subtipo : (t === 'guardia' && fr.tipo === 'recreo' ? 'Guardia de recreo' : ''))}</select></label>
+          : `<label class="fld"><span>Tipo</span><select id="hSub">${subOpts(t, a ? a.subtipo : (t === 'guardia' && fr.tipo === 'recreo' ? 'Guardia de recreo' : ''))}</select></label>${subOtra}
               <label class="fld"><span>Lugar (opcional)</span><input type="text" id="hLugar" value="${esc(a ? a.lugar || '' : '')}" placeholder="Patio, biblioteca, sala de profesores…"></label>
               <label class="fld" style="grid-column:1/-1"><span>Descripción (opcional)</span><input type="text" id="hDesc" value="${esc(a ? a.desc || '' : '')}" placeholder="${t === 'cargo' ? 'Jefatura de Tecnoloxía' : 'Detalle que quieras ver en el horario'}"></label>${nota}`;
       };
       w.querySelectorAll('[name=hTipo]').forEach(i => i.onchange = pinta);
-      w.addEventListener('change', e => { if (e.target.id === 'hClase') { const n = $('#hNueva', w); if (n) { n.classList.toggle('hidden', e.target.value !== '__nueva'); if (e.target.value === '__nueva') $('#hNG', w).focus(); } } });
+      w.addEventListener('change', e => { if (e.target.id === 'hSub') { const b = $('#hSubOtraBox', w); b.classList.toggle('hidden', e.target.value !== '__otra'); if (e.target.value === '__otra') $('#hSubOtra', w).focus(); } if (e.target.id === 'hClase') { const n = $('#hNueva', w); if (n) { n.classList.toggle('hidden', e.target.value !== '__nueva'); if (e.target.value === '__nueva') $('#hNG', w).focus(); } } });
       w.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
       pinta();
     }
@@ -4078,6 +4144,134 @@ async function eliminarVarios() {
     }
   });
   if (ids && ids.length) await confirmarEliminar(ids);
+}
+
+/* Ajustes › Tipos de horas: subtipos de lectiva, guardia, complementaria y cargo */
+function tablaSubsHora() {
+  const box = $('#cfSubs'); if (!box) return;
+  const enUso = (t, x) => live('horario').concat(live('cambiosHorario')).filter(h => h.tipo === t || (t === 'lectiva' && !h.tipo && h.claseId)).filter(h => h.subtipo === x).length;
+  box.innerHTML = Object.entries(TIPOS_HORA).map(([t, v]) => `<div class="subs-h" data-t="${t}"><span class="subs-t" style="--ev:${v.c}">${v.t}</span><div class="subs-l">
+    ${subsHora(t).map((x, i) => `<span class="subs-chip">${esc(x)}${enUso(t, x) ? ` <small title="Horas del horario con este tipo">${enUso(t, x)}</small>` : ''}${t === 'lectiva' && x === 'Clase' ? '' : `<button type="button" data-sdel="${i}" aria-label="Quitar ${esc(x)}">✕</button>`}</span>`).join('')}
+    <span class="subs-add"><input type="text" placeholder="Añadir…" aria-label="Nuevo tipo de ${esc(v.t.toLowerCase())}"><button type="button" class="btn small" data-sadd>Añadir</button></span></div></div>`).join('')
+    + `<button class="btn small ghost" id="cfSubsDef" style="margin-top:6px"><i class=i-restore></i> Volver a los tipos de serie</button>`;
+  const guardar = (t, l) => { setCfg({ subsHora: Object.assign({}, cfg().subsHora || {}, { [t]: l }) }); flush(); tablaSubsHora(); };
+  box.onclick = async e => {
+    const fila = e.target.closest('.subs-h'), t = fila && fila.dataset.t;
+    if (e.target.closest('#cfSubsDef')) { if (await confirmDlg('¿Volver a los tipos de serie? Las horas ya puestas en el horario conservan su tipo.', 'Restablecer')) { setCfg({ subsHora: {} }); flush(); tablaSubsHora(); } return; }
+    if (!t) return;
+    const d = e.target.closest('[data-sdel]');
+    if (d) { const l = subsHora(t).slice(); if (l.length <= 1) { toast('Deja al menos un tipo', 'err'); return; } l.splice(Number(d.dataset.sdel), 1); guardar(t, l); return; }
+    if (e.target.closest('[data-sadd]')) { const inp = fila.querySelector('.subs-add input'), x = inp.value.trim(); if (!x) { inp.focus(); return; } if (subsHora(t).some(y => norm(y) === norm(x))) { toast('Ya está en la lista', 'err'); return; } guardar(t, [...subsHora(t), x]); const ni = $(`#cfSubs .subs-h[data-t="${t}"] .subs-add input`); if (ni) ni.focus(); }
+  };
+  box.onkeydown = e => { if (e.key === 'Enter' && e.target.closest('.subs-add')) { e.preventDefault(); e.target.closest('.subs-add').querySelector('[data-sadd]').click(); } };
+}
+
+/* ============================ INFORMES › EXPORTAR A EXCEL ============================
+   Un único Excel con lo que se elija (faltas, calificaciones, anotaciones…), de las clases
+   y el periodo elegidos. Cada tipo de dato va en su hoja; calificaciones y programación,
+   una hoja por clase porque cada clase tiene sus propias columnas. */
+const EXP_TIPOS = [
+  ['resumen', 'Resumen por alumno', 'Faltas, retrasos, % de asistencia y número de anotaciones de cada alumno', true],
+  ['faltas', 'Faltas y retrasos (detalle)', 'Una fila por cada falta, falta justificada, retraso o actividad', true],
+  ['notas', 'Calificaciones', 'Una hoja por clase: nota de cada actividad, medias por categoría y nota final', true],
+  ['anot', 'Anotaciones', 'Una fila por anotación, con su tipo y comentario', true],
+  ['prog', 'Programación de aula', 'Una hoja por clase: sesiones, UD, tareas, descripción y valoración', false],
+  ['familias', 'Mensajes y reuniones con familias', 'Registro de mensajes enviados y de reuniones con sus acuerdos', false],
+  ['alumnado', 'Datos del alumnado y de las familias', 'NEAE, medidas, idioma, contactos familiares y observaciones', false]
+];
+function exportarExcelUI(box) {
+  const cs = clases();
+  if (!cs.length) { box.innerHTML = sinClaseHTML(); return bindComunes(box); }
+  const sel = UI.sub.expSel || (UI.sub.expSel = Object.fromEntries(EXP_TIPOS.map(x => [x[0], x[3]])));
+  const cls = UI.sub.expCls || (UI.sub.expCls = cs.map(c => c.id));
+  const evId = UI.sub.expEval || (evalActual() ? evalActual().id : 'curso');
+  box.innerHTML = `<div class="card exp"><div class="exp-cols">
+    <section><h3>Qué exportar</h3><div class="exp-l">${EXP_TIPOS.map(([k, t, d]) => `<label class="exp-it"><input type="checkbox" data-xt="${k}" ${sel[k] ? 'checked' : ''}><span><b>${t}${k === 'alumnado' ? ' <i class=i-lock title="Datos personales"></i>' : ''}</b><small>${d}</small></span></label>`).join('')}</div>
+      <div class="btn-row"><button class="btn small ghost" data-xall="t1">Todo</button><button class="btn small ghost" data-xall="t0">Nada</button></div></section>
+    <section><h3>Clases</h3><div class="exp-l">${cs.map(c => `<label class="exp-it"><input type="checkbox" data-xc="${c.id}" ${cls.includes(c.id) ? 'checked' : ''}><span><b>${esc(c.nombre)}</b><small>${alumnosDe(c.id).length} alumnos</small></span></label>`).join('')}</div>
+      <div class="btn-row"><button class="btn small ghost" data-xall="c1">Todas</button><button class="btn small ghost" data-xall="c0">Ninguna</button></div>
+      <h3 style="margin-top:18px">Periodo</h3>${evalSelectHTML('xEv', evId)}</section></div>
+    <div class="exp-pie"><button class="btn primary" id="xGo"><i class=i-download></i> Descargar Excel</button><span class="small muted" id="xRes"></span></div>
+    <p class="small muted" style="margin:10px 0 0"><i class=i-lock></i> El archivo se crea en este dispositivo y no sale de él. Si lleva datos personales, guárdalo en un sitio seguro.</p></div>`;
+  const resumen = () => {
+    const nT = EXP_TIPOS.filter(x => sel[x[0]]).length, nC = cls.length;
+    const hojas = (sel.resumen ? 1 : 0) + (sel.faltas ? 1 : 0) + (sel.anot ? 1 : 0) + (sel.familias ? 2 : 0) + (sel.alumnado ? 1 : 0) + (sel.notas ? nC : 0) + (sel.prog ? nC : 0);
+    $('#xRes').textContent = !nT ? 'Elige qué quieres exportar' : !nC ? 'Elige al menos una clase' : `Un Excel con ${hojas} hoja${hojas === 1 ? '' : 's'} · ${nC} clase${nC === 1 ? '' : 's'} · ${rango(UI.sub.expEval || evId).nombre}`;
+    $('#xGo').disabled = !nT || !nC;
+  };
+  resumen();
+  box.onchange = e => {
+    const t = e.target;
+    if (t.dataset.xt) sel[t.dataset.xt] = t.checked;
+    if (t.dataset.xc) { const i = cls.indexOf(t.dataset.xc); if (t.checked && i < 0) cls.push(t.dataset.xc); if (!t.checked && i >= 0) cls.splice(i, 1); }
+    if (t.id === 'xEv') UI.sub.expEval = t.value;
+    resumen();
+  };
+  $$('[data-xall]', box).forEach(b => b.onclick = () => {
+    const [q, v] = [b.dataset.xall[0], b.dataset.xall[1] === '1'];
+    if (q === 't') EXP_TIPOS.forEach(x => sel[x[0]] = v); else { cls.length = 0; if (v) cs.forEach(c => cls.push(c.id)); }
+    exportarExcelUI(box);
+  });
+  $('#xGo').onclick = () => {
+    const n = exportarExcel(cs.filter(c => cls.includes(c.id)), UI.sub.expEval || evId, sel);
+    toast(`Excel descargado (${n} hojas)`, 'ok');
+  };
+}
+function exportarExcel(cls, evId, sel) {
+  const r = rango(evId), wb = XLSX.utils.book_new(), usados = new Set();
+  const enR = f => f >= r.ini && f <= r.fin, fecha = f => f ? f.split('-').reverse().join('/') : '';
+  const ids = new Set(cls.map(c => c.id)), alumnosSel = new Map();
+  cls.forEach(c => alumnosDe(c.id).forEach(a => alumnosSel.set(a.id, a)));
+  const nombreHoja = t => { let n = t.replace(/[\[\]:*?\/\\]/g, '-').slice(0, 31), k = 2; while (usados.has(n.toLowerCase())) n = t.slice(0, 27) + ' (' + k++ + ')'; usados.add(n.toLowerCase()); return n; };
+  const hoja = (titulo, aoa) => {
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = (aoa[0] || []).map((_, j) => ({ wch: Math.min(60, Math.max(8, ...aoa.slice(0, 200).map(f => String(f[j] ?? '').length + 2))) }));
+    if (aoa.length > 1) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: aoa[0].length - 1 } }) };
+    XLSX.utils.book_append_sheet(wb, ws, nombreHoja(titulo));
+  };
+  const corto = c => c.nombre.replace(/\s*·\s*/g, ' ');
+  if (sel.resumen) {
+    const aoa = [['Clase', 'Apellidos', 'Nombre', 'Grupo', 'Presente', 'Falta', 'Falta justificada', 'Retraso', 'Actividad', 'Sesiones con lista', '% asistencia', 'Anotaciones +', 'Anotaciones −', 'Otras anotaciones']];
+    cls.forEach(c => alumnosDe(c.id).forEach(a => { const s = resumenAsis(a.id, c.id, r.ini, r.fin), n = resumenAnot(a.id, c.id, r.ini, r.fin); aoa.push([c.nombre, a.apellidos, a.nombre, a.grupo || '', s.P, s.F, s.J, s.R, s.A, s.total, s.pct == null ? '' : s.pct / 100, n.pos, n.neg, n.neu]); }));
+    hoja('Resumen', aoa); const ws = wb.Sheets[wb.SheetNames[wb.SheetNames.length - 1]];
+    for (let i = 1; i < aoa.length; i++) { const cel = ws[XLSX.utils.encode_cell({ r: i, c: 10 })]; if (cel && cel.t === 'n') cel.z = '0%'; }
+  }
+  if (sel.faltas) {
+    const aoa = [['Fecha', 'Día', 'Sesión', 'Clase', 'Apellidos', 'Nombre', 'Grupo', 'Tipo']];
+    live('asistencia').filter(x => ids.has(x.claseId) && enR(x.fecha) && x.estado && x.estado !== 'P').sort((a, b) => (a.fecha + a.sesion).localeCompare(b.fecha + b.sesion))
+      .forEach(x => { const a = get('alumnos', x.alumnoId), c = get('clases', x.claseId); if (a) aoa.push([fecha(x.fecha), DIAS[weekday(x.fecha)], x.sesion === 'unica' ? '' : x.sesion, c.nombre, a.apellidos, a.nombre, a.grupo || '', EST[x.estado] ? EST[x.estado].t : x.estado]); });
+    hoja('Faltas y retrasos', aoa);
+  }
+  if (sel.anot) {
+    const aoa = [['Fecha', 'Hora', 'Clase', 'Apellidos', 'Nombre', 'Grupo', 'Tipo', 'Anotación', 'Comentario', 'Convivencia']];
+    live('anotaciones').filter(x => ids.has(x.claseId) && enR(x.fecha)).sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')))
+      .forEach(x => { const a = get('alumnos', x.alumnoId), t = get('tiposAnot', x.tipoId), c = get('clases', x.claseId); if (a) aoa.push([fecha(x.fecha), x.hora || '', c ? c.nombre : '', a.apellidos, a.nombre, a.grupo || '', t ? (t.tipo === '+' ? 'Positiva' : t.tipo === '-' ? 'Negativa' : 'Otra') : 'Nota', t ? `${t.icono || ''} ${t.texto}`.trim() : (x.tipoTexto || 'Nota'), x.texto || '', t && t.conv ? 'Sí' : '']); });
+    hoja('Anotaciones', aoa);
+  }
+  if (sel.notas) cls.forEach(c => hoja('Calif ' + corto(c), aoaNotas(c, evId)));
+  if (sel.prog) cls.forEach(c => {
+    const aoa = [['Nº sesión', 'Fecha', 'Día', 'UD', 'Tareas', 'Descripción', 'Valoración', 'Observaciones']];
+    filasProgramacion(c).filter(x => enR(x.f)).forEach(({ f, num }) => { const rec = sesionRec(c.id, f) || {}, v = valoracion(rec.val); aoa.push([num || 'Sin clase', fecha(f), DIAS[weekday(f)], rec.ud || '', tareasDeSesion(rec).map(t => t.nombre).join('; '), (rec.sinClase ? 'No hubo clase. ' : '') + (rec.desc || ''), v ? `${v.v} ${v.t}` : '', rec.obs || '']); });
+    hoja('Prog ' + corto(c), aoa);
+  });
+  if (sel.familias) {
+    const m = [['Fecha', 'Hora', 'Apellidos', 'Nombre', 'Grupo', 'Clase', 'Canal', 'Asunto', 'Texto']];
+    live('mensajes').filter(x => alumnosSel.has(x.alumnoId) && enR(x.fecha) && (!x.claseId || ids.has(x.claseId))).sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')))
+      .forEach(x => { const a = alumnosSel.get(x.alumnoId), c = get('clases', x.claseId); m.push([fecha(x.fecha), x.hora || '', a.apellidos, a.nombre, a.grupo || '', c ? c.nombre : '', x.canal || '', x.asunto || '', x.cuerpo || '']); });
+    hoja('Mensajes a familias', m);
+    const re = [['Fecha', 'Apellidos', 'Nombre', 'Grupo', 'Asistentes', 'Acuerdos']];
+    live('reuniones').filter(x => alumnosSel.has(x.alumnoId) && enR(x.fecha)).sort((a, b) => a.fecha.localeCompare(b.fecha))
+      .forEach(x => { const a = alumnosSel.get(x.alumnoId); re.push([fecha(x.fecha), a.apellidos, a.nombre, a.grupo || '', x.asistentes || '', x.acuerdos || '']); });
+    hoja('Reuniones con familias', re);
+  }
+  if (sel.alumnado) {
+    const aoa = [['ID', 'Apellidos', 'Nombre', 'Grupo', 'Clases', 'NEAE', 'Medidas', 'Idioma', 'Familia 1', 'Email 1', 'Teléfono 1', 'Familia 2', 'Email 2', 'Teléfono 2', 'Observaciones']];
+    [...alumnosSel.values()].sort(cmpAl).forEach(a => { const f1 = a.fam1 || {}, f2 = a.fam2 || {}; aoa.push([a.id, a.apellidos, a.nombre, a.grupo || '', clasesDeAlumno(a.id).filter(c => ids.has(c.id)).map(c => c.nombre).join('; '), a.neae ? 'S' : 'N', a.medidas || '', a.idioma === 'gal' ? 'gal' : 'cas', f1.nombre || '', f1.email || '', f1.tel || '', f2.nombre || '', f2.email || '', f2.tel || '', a.obs || '']); });
+    hoja('Alumnado', aoa);
+  }
+  const quien = cls.length === 1 ? norm(cls[0].nombre).replace(/ /g, '_') : `${cls.length}_clases`;
+  XLSX.writeFile(wb, `cuaderno_${quien}_${norm(r.nombre).replace(/ /g, '_')}_${todayStr()}.xlsx`);
+  return wb.SheetNames.length;
 }
 
 </script>
