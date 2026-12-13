@@ -496,9 +496,14 @@ i[class^="i-"]{display:inline-block;width:1.15em;height:1.15em;flex:none;vertica
 .prog select { width: 100%; }
 .prog tr[style*="--val"] td.c-val { background: color-mix(in srgb, var(--val) 16%, var(--panel)); }
 .prog tr[style*="--val"] td.c-val select { border-color: color-mix(in srgb, var(--val) 45%, var(--line)); font-weight: 600; }
-.prog tr.hoy td { background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
-.prog tr.hoy td.c-n { box-shadow: inset 4px 0 0 var(--accent); }
-.prog tr.hoy td.c-f b::after { content: " · hoy"; color: var(--accent); font-weight: 650; }
+.prog tr.hoy td { background: color-mix(in srgb, var(--accent) 17%, var(--panel)); box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.prog tr.hoy td.c-n { box-shadow: inset 7px 0 0 var(--accent), inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); color: var(--accent); font-weight: 800; font-size: 1.05em; }
+.prog tr.hoy td:last-child { box-shadow: inset -2px 0 0 var(--accent), inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.prog tr.hoy td.c-f b { color: var(--accent); }
+.prog tr.hoy td.c-f b::after { content: "Hoy"; display: block; width: fit-content; margin: 5px auto 0; padding: 2px 10px; border-radius: 10px; background: var(--accent); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .01em; }
+.prog tr.hoy.proxima td.c-f b::after { content: "Próxima"; }
+.prog tr.hoy.futura td.c-n, .prog tr.hoy.futura td.c-f b { color: var(--accent); }
+.prog tr.hoy textarea, .prog tr.hoy input[type=text], .prog tr.hoy select { background: var(--panel); }
 .prog tr.futura td.c-n, .prog tr.futura td.c-f b { color: var(--muted); }
 .prog tr.sin td { background: var(--panel2); } .prog tr.sin td.c-desc textarea { font-style: italic; }
 .pr-evs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
@@ -650,6 +655,64 @@ i[class^="i-"]{display:inline-block;width:1.15em;height:1.15em;flex:none;vertica
 .al-card.marcado .st { background: var(--ok); color: #fff; } .al-card.marcado.neg .st { background: var(--bad); } .al-card.marcado.neu .st { background: var(--info); }
 .prog-dias .dias-sel { flex-wrap: wrap; align-items: center; } .prog-dias span.dia-b { display: inline-flex; align-items: center; padding: 0 10px; cursor: default; }
 
+/* franja unida al hueco de otra fila (6ª de X a V sobre el recreo corto) */
+.hor .fila-recreo td.unida, .hor tr td.unida { background: var(--panel); }
+.hor td.unida { height: 1px; } .hor td.unida.h-cel button { min-height: 92px; height: 100%; }
+.hor-print td.unida { background: #fff; }
+
+/* ---------- menú: separador y etiquetas cortas en la barra inferior ---------- */
+.nav-sep { height: 1px; background: rgba(255, 255, 255, .14); margin: 10px 14px 10px 4px; flex: none; }
+@media (max-width: 900px) {
+  .nav-sep { width: 1px; height: auto; margin: 12px 2px; align-self: stretch; }
+  .nt[data-corto] { font-size: 0 !important; } .nt[data-corto]::after { content: attr(data-corto); font-size: .74rem; }
+}
+/* ---------- lista y anotaciones ---------- */
+.chips-lbl { font-size: .8rem; font-weight: 650; color: var(--muted); min-width: 62px; align-self: center; }
+.chips-as { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); align-items: center; }
+.chips-as .sp { flex: 1; } .as-est { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.chip.as-bad { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); color: var(--bad); }
+.chip.as-warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); color: var(--warn); }
+.chip.as-info { border-color: color-mix(in srgb, var(--info) 45%, var(--line)); color: var(--info); }
+.chip.as-neutral { border-color: color-mix(in srgb, var(--neutral) 45%, var(--line)); color: var(--neutral); }
+.chip.as-ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); color: var(--ok); }
+.chip[data-as] b { font-weight: 800; margin-right: 2px; }
+.chip.ghost-chip { border-style: dashed; color: var(--muted); }
+.al-card.pres .st { background: var(--ok-soft); color: var(--ok); }
+.al-card .mk { position: absolute; top: 6px; left: 6px; min-width: 22px; height: 22px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; background: var(--ok); color: #fff; padding: 0 5px; }
+.al-card.marcado.neg .mk { background: var(--bad); } .al-card.marcado.neu .mk { background: var(--info); }
+.al-card.marcado.as { box-shadow: 0 0 0 2px var(--ink); border-color: var(--ink); background: var(--panel); }
+.al-card.marcado.as.bad { background: var(--bad-soft); } .al-card.marcado.as.warn { background: var(--warn-soft); } .al-card.marcado.as.info { background: var(--info-soft); }
+.al-card.marcado.as .st { background: var(--ink); color: #fff; }
+.aviso-sin { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-color: var(--line); background: var(--panel2); padding: 10px 14px; }
+.i-list{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206h11M9%2012h11M9%2018h11%22/%3E%3Cpath%20d%3D%22M4%205.5l1%201%201.8-2M4%2011.5l1%201%201.8-2M4%2017.5l1%201%201.8-2%22/%3E%3C/svg%3E")}
+
+/* ---------- tareas en la programación ---------- */
+.pr-tareas { text-align: left; justify-content: flex-start; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin-bottom: 3px; }
+.tarea-chip { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent); line-height: 1.35; }
+.tsel { width: 100%; } .pr-tareas .tarea-chip + .tsel { width: auto; flex: 1 0 100%; }
+.tsel summary { list-style: none; cursor: pointer; display: inline-flex; font-size: .78rem; color: var(--muted); padding: 2px 6px; border-radius: 6px; border: 1px dashed var(--line); }
+.tsel summary::-webkit-details-marker { display: none; }
+.tsel[open] summary { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .tsel:not([open]) summary { opacity: .55; } .prog tr:hover .tsel summary, .tsel summary:focus-visible { opacity: 1; } }
+.tsel-pop { margin-top: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+.tsel-l { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow: auto; }
+.tsel-it { display: flex; align-items: flex-start; gap: 7px; padding: 4px 2px; cursor: pointer; font-size: .88rem; line-height: 1.3; }
+.tsel-it input { margin-top: 2px; width: 16px; height: 16px; flex: none; } .tsel-it small { color: var(--muted); }
+.tsel-new { display: flex; gap: 6px; } .tsel-new input { flex: 1; min-width: 0; padding: 5px 8px; }
+.tsel-pop .btn.ghost { align-self: flex-start; }
+.tg-b { margin-bottom: 14px; } .tg-b h4 { margin: 6px 0; }
+.tg-row { display: grid !important; grid-template-columns: minmax(0, 1fr) 110px 170px auto auto; gap: 8px; align-items: end; } .tg-row .fld-ud { max-width: none; } .tg-row .fld { margin: 0; } @media (max-width: 620px) { .tg-row { grid-template-columns: 1fr 1fr; } } .tg-uso { white-space: nowrap; margin-bottom: 12px; }
+
+/* ---------- Lista y anotaciones: botones de modo ---------- */
+.tab-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 96px; justify-content: center; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; margin-right: 6px; }
+.tab-chip:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+.tab-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tab-chip:disabled { opacity: .5; cursor: not-allowed; }
+.chips.apagada .chip:not(.ghost-chip) { opacity: .42; }
+.chips.apagada .chip:hover { opacity: .75; }
+.la-ayuda b { font-weight: 650; }
+.seg.seg-sm button { padding: 5px 10px; font-size: .82rem; }
+
 </style>
 </head>
 <body>
@@ -674,16 +737,16 @@ i[class^="i-"]{display:inline-block;width:1.15em;height:1.15em;flex:none;vertica
   <nav id="sidenav">
     <div class="brand"><span class="logo"><i class=i-book></i></span><span class="brand-txt">Cuaderno<br>de aula</span></div>
     <button data-view="hoy" class="nav-item"><span class="ni"><i class=i-home></i></span><span class="nt">Hoy</span></button>
-    <button data-view="asistencia" class="nav-item"><span class="ni"><i class=i-check></i></span><span class="nt">Asistencia</span></button>
-    <button data-view="notas" class="nav-item"><span class="ni"><i class=i-chart></i></span><span class="nt">Notas</span></button>
+    <button data-view="anotaciones" class="nav-item"><span class="ni"><i class=i-check></i></span><span class="nt" data-corto="Lista">Lista y anotaciones</span></button>
+    <button data-view="notas" class="nav-item"><span class="ni"><i class=i-chart></i></span><span class="nt" data-corto="Notas">Calificaciones</span></button>
+    <button data-view="programacion" class="nav-item"><span class="ni"><i class=i-prog></i></span><span class="nt" data-corto="Program.">Programación</span></button>
     <button data-view="calendario" class="nav-item"><span class="ni"><i class=i-calendar></i></span><span class="nt">Calendario</span></button>
-    <button data-view="horario" class="nav-item"><span class="ni"><i class=i-clock></i></span><span class="nt">Horario</span></button>
-    <button data-view="programacion" class="nav-item"><span class="ni"><i class=i-prog></i></span><span class="nt">Programación</span></button>
-    <button data-view="anotaciones" class="nav-item"><span class="ni"><i class=i-note></i></span><span class="nt">Anotaciones</span></button>
-    <button data-view="alumnado" class="nav-item"><span class="ni"><i class=i-user></i></span><span class="nt">Alumnado</span></button>
+    <div class="nav-sep" role="separator"></div>
     <button data-view="aula" class="nav-item"><span class="ni"><i class=i-seats></i></span><span class="nt">Plano</span></button>
+    <button data-view="alumnado" class="nav-item"><span class="ni"><i class=i-user></i></span><span class="nt">Alumnado</span></button>
     <button data-view="familias" class="nav-item"><span class="ni"><i class=i-mail></i></span><span class="nt">Familias</span></button>
     <button data-view="informes" class="nav-item"><span class="ni"><i class=i-file></i></span><span class="nt">Informes</span></button>
+    <button data-view="horario" class="nav-item"><span class="ni"><i class=i-clock></i></span><span class="nt">Horario</span></button>
     <button data-view="config" class="nav-item"><span class="ni"><i class=i-settings></i></span><span class="nt">Ajustes</span></button>
   </nav>
   <main id="main"></main>
@@ -720,12 +783,12 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
    - Cada registro lleva id + ts (fecha de modificación) para poder
      FUSIONAR copias de distintos dispositivos (PC / tablet).
    ===================================================================== */
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.8';
 /* ES_WEB: la app se sirve desde una web (versión tablet / PWA). En el PC se abre como archivo (file://). */
 const ES_WEB = /^https?:$/.test(location.protocol);
 const TACTIL = window.matchMedia ? matchMedia('(pointer: coarse)').matches : false;
 const COLLS = ['config','alumnos','clases','horario','evaluaciones','festivos','categorias','actividades',
-  'notas','finales','asistencia','tiposAnot','anotaciones','plantillas','mensajes','reuniones','fotos','eventos','planos','sesiones','aulasGuardadas','franjas','cambiosHorario'];
+  'notas','finales','asistencia','tiposAnot','anotaciones','plantillas','mensajes','reuniones','fotos','eventos','planos','sesiones','aulasGuardadas','franjas','cambiosHorario','tareas'];
 const S = {}; COLLS.forEach(c => S[c] = {});
 const UI = { view: 'hoy', claseId: null, fecha: null, sub: {} };
 
@@ -839,7 +902,7 @@ const EST = {
   P: { t: 'Presente', s: '✓', c: 'ok' }, F: { t: 'Falta', s: 'F', c: 'bad' }, R: { t: 'Retraso', s: 'R', c: 'warn' },
   J: { t: 'Falta justificada', s: 'FJ', c: 'info' }, A: { t: 'Actividad del centro', s: 'AC', c: 'neutral' }
 };
-const CICLO = { '': 'F', P: 'F', F: 'R', R: 'J', J: 'A', A: 'P' };
+const CICLO = { '': 'F', P: 'F', F: 'J', J: 'R', R: 'A', A: 'P' }; // al tocar la foto: Falta → Justificada → Retraso → Actividad → Presente
 const asisId = (f, cid, ses, alId) => `${f}|${cid}|${ses}|${alId}`;
 function asistenciaAl(alId, cid, ini, fin) {
   return live('asistencia').filter(r => r.alumnoId === alId && (!cid || r.claseId === cid) && r.fecha >= ini && r.fecha <= fin);
@@ -1184,7 +1247,15 @@ function hojaFilas(wb, nombres) {
     .map(r => { const o = {}; for (const k in r) o[norm(k)] = r[k]; return o; })
     .filter(o => Object.values(o).some(v => String(v).trim() !== ''));
 }
-function campo(o, ...keys) { for (const k of keys) { const v = o[norm(k)]; if (v !== undefined && String(v).trim() !== '') return typeof v === 'string' ? v.trim() : v; } return ''; }
+// Valor de una columna por su título. Primero busca el título exacto y, si no está, uno que empiece igual
+// seguido de una aclaración: «Idioma (gal/cas)» vale como «Idioma».
+function campo(o, ...keys) {
+  const ok = v => v !== undefined && String(v).trim() !== '', val = v => typeof v === 'string' ? v.trim() : v;
+  for (const k of keys) { const v = o[norm(k)]; if (ok(v)) return val(v); }
+  const cols = Object.keys(o);
+  for (const k of keys) { const n = norm(k); if (!n) continue; const c = cols.find(x => x.startsWith(n + ' ') && ok(o[x])); if (c) return val(o[c]); }
+  return '';
+}
 const txt = v => v instanceof Date ? dateStr(v) : String(v ?? '').trim();
 
 // Columna única «Apellidos, Nombre» (como la exporta XADE). Sin coma se supone que las dos primeras
@@ -1226,13 +1297,21 @@ function importarLibro(wb) {
       if (ex && id && ex.id !== id) ex = null; // mismo nombre, distinto ID: es otra persona
       const auto = !id && !ex;
       if (!id) id = ex ? ex.id : siguienteIdAuto();
+      // al actualizar un alumno, las celdas vacías del Excel no borran lo que se escribió en la app
+      const v = (...ks) => txt(campo(r, ...ks));
+      const o = (nuevo, viejo) => nuevo !== '' ? nuevo : (viejo ?? '');
+      const fam = (n, viejo) => (viejo = viejo || {}, {
+        nombre: o(v(`Familia${n}_nombre`, `Familia ${n} nombre`, n === 1 ? 'Tutor1' : 'Tutor2', ...(n === 1 ? ['Madre/Padre/Tutor 1'] : [])), viejo.nombre),
+        email: o(v(`Familia${n}_email`, `Familia ${n} email`, ...(n === 1 ? ['Email familia', 'Email 1'] : ['Email 2'])), viejo.email),
+        tel: o(v(`Familia${n}_tel`, `Familia ${n} teléfono`, ...(n === 1 ? ['Teléfono', 'Tel 1'] : ['Tel 2'])), viejo.tel)
+      });
+      const neaeTxt = v('NEAE', 'NEAE (S/N)', 'NESE'), idiTxt = v('Idioma', 'Idioma comunicación', 'Lingua');
       const rec = Object.assign({}, ex || {}, {
-        id, apellidos: ap, nombre: no, grupo: txt(campo(r, 'Grupo', 'Curso', 'Unidad')),
-        neae: siNo(campo(r, 'NEAE', 'NEAE (S/N)', 'NESE')), medidas: txt(campo(r, 'Medidas', 'Medidas NEAE')),
-        fam1: { nombre: txt(campo(r, 'Familia1_nombre', 'Familia 1 nombre', 'Tutor1', 'Madre/Padre/Tutor 1')), email: txt(campo(r, 'Familia1_email', 'Familia 1 email', 'Email familia', 'Email 1')), tel: txt(campo(r, 'Familia1_tel', 'Familia 1 teléfono', 'Teléfono', 'Tel 1')) },
-        fam2: { nombre: txt(campo(r, 'Familia2_nombre', 'Familia 2 nombre', 'Tutor2')), email: txt(campo(r, 'Familia2_email', 'Familia 2 email', 'Email 2')), tel: txt(campo(r, 'Familia2_tel', 'Familia 2 teléfono', 'Tel 2')) },
-        idioma: /gal/i.test(txt(campo(r, 'Idioma', 'Idioma comunicación', 'Lingua'))) ? 'gal' : 'cas',
-        obs: txt(campo(r, 'Observaciones', 'Observacións')), autoId: ex ? ex.autoId : auto
+        id, apellidos: ap, nombre: no, grupo: o(v('Grupo', 'Curso', 'Unidad'), ex && ex.grupo),
+        neae: neaeTxt !== '' ? siNo(neaeTxt) : !!(ex && ex.neae), medidas: o(v('Medidas', 'Medidas NEAE'), ex && ex.medidas),
+        fam1: fam(1, ex && ex.fam1), fam2: fam(2, ex && ex.fam2),
+        idioma: idiTxt !== '' ? (/gal/i.test(idiTxt) ? 'gal' : 'cas') : ((ex && ex.idioma) || 'cas'),
+        obs: o(v('Observaciones', 'Observacións'), ex && ex.obs), autoId: ex ? ex.autoId : auto
       });
       put('alumnos', rec); ex ? act++ : nuevos++;
     }
@@ -1554,7 +1633,7 @@ function render() {
   try { (VIEWS[UI.view] || VIEWS.hoy)(m); } catch (e) { console.error(e); m.innerHTML = `<div class="card"><h3><i class=i-alert></i> Error</h3><pre>${esc(e.stack || e)}</pre></div>`; }
   saveUIPrefs();
 }
-function go(view, sub = {}) { UI.view = view; Object.assign(UI.sub, sub); render(); $('#main').scrollTop = 0; }
+function go(view, sub = {}) { if (view === 'asistencia') view = 'anotaciones'; if (view === 'programacion' && UI.view !== 'programacion' && !sub.progFecha) UI.sub.progIrHoy = true; UI.view = view; Object.assign(UI.sub, sub); render(); $('#main').scrollTop = 0; }
 function renderTop() {
   const cs = clases(); if (!cs.find(c => c.id === UI.claseId)) UI.claseId = cs[0] ? cs[0].id : null;
   $('#selClase').innerHTML = cs.length ? cs.map(c => `<option value="${c.id}" ${c.id === UI.claseId ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('') : '<option value="">— sin clases —</option>';
@@ -1622,8 +1701,8 @@ VIEWS.hoy = m => {
     return `<div class="ses ${now ? 'now' : ''}" style="--ev:${TIPOS_HORA.lectiva.c}"><div class="hr">${esc(ini)}–${esc(fin)}${fr}</div>
       <div class="nm">${esc(cl.nombre)} ${etq}<small>${[h.subtipo && h.subtipo !== 'Clase' ? h.subtipo : '', lugarHora(h), alumnosDe(cl.id).length + ' alumnos'].filter(Boolean).map(esc).join(' · ')}</small></div>
       ${puntual}${n ? '<span class="badge ok">Lista ✓</span>' : '<span class="badge">Lista pendiente</span>'}
-      <div class="btn-row"><button class="btn small ${n ? '' : 'primary'}" data-go="asistencia" data-c="${cl.id}" data-s="${esc(h.inicio)}"><i class=i-check></i> Lista</button>
-      <button class="btn small" data-go="anotaciones" data-c="${cl.id}"><i class=i-note></i> Anotar</button><button class="btn small" data-go="notas" data-c="${cl.id}"><i class=i-chart></i> Notas</button><button class="btn small" data-go="programacion" data-c="${cl.id}" data-pf="${f}"><i class=i-prog></i> Diario</button><button class="btn small icon" data-dictar="${cl.id}" title="Dictar el seguimiento de esta sesión" aria-label="Dictar el seguimiento de esta sesión"><i class=i-mic></i></button>${cambiar}</div></div>`;
+      <div class="btn-row"><button class="btn small ${n ? '' : 'primary'}" data-go="anotaciones" data-c="${cl.id}" data-s="${esc(h.inicio)}" title="Pasar lista y anotar"><i class=i-check></i> Lista y anotar</button>
+<button class="btn small" data-go="notas" data-c="${cl.id}"><i class=i-chart></i> Calificar</button><button class="btn small" data-go="programacion" data-c="${cl.id}" data-pf="${f}"><i class=i-prog></i> Diario</button><button class="btn small icon" data-dictar="${cl.id}" title="Dictar el seguimiento de esta sesión" aria-label="Dictar el seguimiento de esta sesión"><i class=i-mic></i></button>${cambiar}</div></div>`;
   };
   const hayAlgo = items.some(it => it.h || it.libre);
   const sesHTML = dS > 5 ? '<p class="muted">Fin de semana.</p>'
@@ -1654,7 +1733,7 @@ VIEWS.hoy = m => {
   m.querySelectorAll('[data-cambio]').forEach(b => b.onclick = () => horaDialog({ fecha: f, nombreFranja: b.dataset.cambio }));
   const irh = $('[data-irh]', m); if (irh) irh.onclick = () => go('horario');
   m.querySelectorAll('[data-dictar]').forEach(b => b.onclick = () => { const c = get('clases', b.dataset.dictar); if (c) dictarSesion(c, f); });
-  m.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { UI.claseId = b.dataset.c; go(b.dataset.go, b.dataset.s ? { sesion: b.dataset.s, asisModo: 'lista' } : b.dataset.pf ? { progFecha: b.dataset.pf, progEv: 'todo' } : {}); });
+  m.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { UI.claseId = b.dataset.c; go(b.dataset.go, b.dataset.s ? { sesion: b.dataset.s, laModo: 'anotar', laTab: 'lista' } : b.dataset.pf ? { progFecha: b.dataset.pf, progEv: 'todo' } : {}); });
   const hb = $('#hoyBackup', m); if (hb) hb.onclick = backupDialog;
   $('[data-cal]', m).onclick = () => go('calendario', { calMes: f.slice(0, 7) });
   m.querySelectorAll('.ev-li[data-ev]').forEach(b => b.onclick = () => diaDialog(b.dataset.f, b.dataset.ev));
@@ -1664,60 +1743,6 @@ VIEWS.hoy = m => {
 };
 
 /* ============================ ASISTENCIA ============================ */
-VIEWS.asistencia = m => {
-  const cl = claseActual(); if (!cl) { m.innerHTML = sinClaseHTML(); return bindComunes(m); }
-  const modo = UI.sub.asisModo || 'lista';
-  const head = `<div class="view-h"><h2><i class=i-check></i> Asistencia</h2><div class="seg"><button data-m="lista" class="${modo === 'lista' ? 'on' : ''}">Pasar lista</button><button data-m="resumen" class="${modo === 'resumen' ? 'on' : ''}">Resumen</button></div><span class="sp"></span>`;
-  if (modo === 'resumen') return asistenciaResumen(m, cl, head);
-  const f = UI.fecha, ses = sesionesClaseDia(cl.id, f);
-  const opts = ses.map(h => ({ v: h.inicio, t: `${h.inicio}–${h.fin}` }));
-  const extra = [...new Set(live('asistencia').filter(x => x.fecha === f && x.claseId === cl.id).map(x => x.sesion))].filter(s => !opts.some(o => o.v === s));
-  // listas ya guardadas en una hora que ya no está en el horario: se siguen pudiendo ver
-  extra.forEach(s => opts.push({ v: s, t: s === 'unica' ? 'Lista guardada fuera del horario' : `${s} (ya no está en el horario)` }));
-  if (!opts.length) return asistenciaSinClase(m, cl, f, head);
-  let sesion = UI.sub.sesion; if (!opts.some(o => o.v === sesion)) sesion = opts[0].v; UI.sub.sesion = sesion;
-  const al = alumnosDe(cl.id), ev = evalActual(), r = rango(ev ? ev.id : 'curso');
-  const estado = a => { const x = get('asistencia', asisId(f, cl.id, sesion, a.id)); return x ? x.estado : ''; };
-  const fest = esFestivo(f);
-  m.innerHTML = head + (opts.length > 1 ? `<label class="sel-wrap"><span class="lbl">Sesión</span><select id="asSes">${opts.map(o => `<option value="${esc(o.v)}" ${o.v === sesion ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></label>` : `<span class="muted">Sesión ${esc(opts[0].t)}</span>`) + `</div>
-  ${fest ? `<div class="card" style="border-color:var(--warn)"><i class=i-calendar></i> Día no lectivo: ${esc(fest.motivo || '')}</div>` : ''}
-  <div class="card" style="padding:12px"><div class="btn-row"><button class="btn primary" id="asTodos">✓ Resto presentes</button><button class="btn ghost" id="asLimpiar">Borrar lista</button><span class="sp" style="flex:1"></span><span id="asCount" class="btn-row"></span></div>
-  <div class="legend" style="margin-top:8px">Toca un alumno para cambiar: <span class="badge ok">✓ Presente</span>→<span class="badge bad">F Falta</span>→<span class="badge warn">R Retraso</span>→<span class="badge info">FJ Justificada</span>→<span class="badge neutral">AC Actividad</span></div></div>
-  <div class="grid-al" id="asGrid">${al.map(a => { const e = estado(a), fs = resumenAsis(a.id, cl.id, r.ini, r.fin).F; return `<div class="al-card ${e ? EST[e].c : ''}" data-al="${a.id}"><span class="st">${e ? EST[e].s : ''}</span>${fotoHTML(a, 'lg')}<div class="nm">${esc(a.nombre)}<small>${esc(a.apellidos)}</small></div><div class="mini">${a.neae ? '<span class="neae-dot">NEAE</span>' : ''}${fs ? `<span class="badge ${fs >= cfg().umbralFaltas ? 'bad' : ''}" title="Faltas sin justificar en ${esc(r.nombre)}">${fs}F</span>` : ''}</div></div>`; }).join('')}</div>
-  ${al.length ? '' : '<div class="card empty">Esta clase no tiene alumnos. Revisa la clase en Ajustes.</div>'}`;
-  const counts = () => { const c = { P: 0, F: 0, R: 0, J: 0, A: 0, '': 0 }; al.forEach(a => c[estado(a)]++); $('#asCount').innerHTML = `<span class="badge ok">${c.P} ✓</span><span class="badge bad">${c.F} F</span><span class="badge warn">${c.R} R</span><span class="badge info">${c.J} FJ</span><span class="badge neutral">${c.A} AC</span>${c[''] ? `<span class="badge">${c['']} sin marcar</span>` : ''}`; };
-  const set = (a, e) => { const id = asisId(f, cl.id, sesion, a.id); if (!e) del('asistencia', id); else put('asistencia', { id, fecha: f, claseId: cl.id, sesion, alumnoId: a.id, estado: e }); };
-  counts();
-  const ss = $('#asSes'); if (ss) ss.onchange = e => { UI.sub.sesion = e.target.value; render(); };
-  $$('[data-m]', m).forEach(b => b.onclick = () => { UI.sub.asisModo = b.dataset.m; render(); });
-  $('#asGrid').onclick = e => {
-    const card = e.target.closest('.al-card'); if (!card) return;
-    const a = get('alumnos', card.dataset.al), nuevo = CICLO[estado(a)];
-    set(a, nuevo); card.className = 'al-card ' + EST[nuevo].c; card.querySelector('.st').textContent = EST[nuevo].s; counts();
-  };
-  $('#asTodos').onclick = () => { al.forEach(a => { if (!estado(a)) set(a, 'P'); }); render(); toast('Lista guardada', 'ok', null, 1800); };
-  $('#asLimpiar').onclick = async () => { if (await confirmDlg('¿Borrar la lista de esta sesión?', 'Borrar', 'danger')) { al.forEach(a => set(a, '')); render(); } };
-};
-function asistenciaResumen(m, cl, head) {
-  const evId = UI.sub.asisEval || (evalActual() ? evalActual().id : 'curso'), r = rango(evId), c = cfg();
-  const al = alumnosDe(cl.id);
-  const rows = al.map(a => ({ a, s: resumenAsis(a.id, cl.id, r.ini, r.fin) }));
-  const sesiones = new Set(live('asistencia').filter(x => x.claseId === cl.id && x.fecha >= r.ini && x.fecha <= r.fin).map(x => x.fecha + x.sesion)).size;
-  m.innerHTML = head + `<label class="sel-wrap"><span class="lbl">Periodo</span>${evalSelectHTML('asEv', evId)}</label><button class="btn" id="asXls"><i class=i-download></i> Excel</button></div>
-  <p class="muted small">${sesiones} sesiones registradas en ${esc(r.nombre)} · Aviso a partir de ${c.umbralFaltas} faltas sin justificar.</p>
-  <div class="tbl-wrap"><table class="tbl"><thead><tr><th class="stk">Alumno</th><th>✓</th><th>F</th><th>FJ</th><th>R</th><th>AC</th><th>Sesiones</th><th>% asistencia</th><th></th></tr></thead><tbody>
-  ${rows.map(({ a, s }) => `<tr><td class="stk"><div class="al-cell" data-ficha="${a.id}">${fotoHTML(a, 'sm')}${esc(nombreLista(a))}</div></td><td>${s.P}</td><td class="${s.F ? 'g-bad' : ''}"><b>${s.F}</b></td><td>${s.J}</td><td>${s.R}</td><td>${s.A}</td><td>${s.total}</td><td>${s.pct == null ? '—' : s.pct + '%'}</td><td>${s.F >= c.umbralFaltas ? '<span class="badge bad">Aviso</span>' : ''}</td></tr>`).join('')}
-  </tbody></table></div>`;
-  $('#asEv').onchange = e => { UI.sub.asisEval = e.target.value; render(); };
-  $$('[data-m]', m).forEach(b => b.onclick = () => { UI.sub.asisModo = b.dataset.m; render(); });
-  $('#asXls').onclick = () => {
-    const aoa = [['Apellidos', 'Nombre', 'Presente', 'Falta', 'Falta justificada', 'Retraso', 'Actividad', 'Sesiones', '% asistencia']].concat(rows.map(({ a, s }) => [a.apellidos, a.nombre, s.P, s.F, s.J, s.R, s.A, s.total, s.pct]));
-    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Asistencia');
-    XLSX.writeFile(wb, `asistencia_${norm(cl.nombre).replace(/ /g, '_')}_${norm(r.nombre).replace(/ /g, '_')}.xlsx`);
-  };
-  bindComunes(m);
-}
-
 /* ============================ NOTAS ============================ */
 function valorTexto(act, v) {
   if (v === '' || v == null) return '';
@@ -1774,7 +1799,7 @@ VIEWS.notas = m => {
       + `<td class="med ${notaClass(fin.calc)}">${fmtNum(fin.calc, 2)}</td>`
       + `<td class="med"><input type="text" class="final-in ${notaClass(fin.valor)}" data-final="${a.id}" value="${fin.ajustada == null ? '' : String(fin.ajustada).replace('.', ',')}" placeholder="${fin.calc == null ? '–' : fmtNum(Math.round(fin.calc * 10) / 10, 1)}" inputmode="decimal" aria-label="Nota final"></td>`;
   };
-  m.innerHTML = `<div class="view-h"><h2><i class=i-chart></i> Notas</h2><label class="sel-wrap"><span class="lbl">Periodo</span>${evalSelectHTML('ntEv', evId)}</label><span class="sp"></span>
+  m.innerHTML = `<div class="view-h"><h2><i class=i-chart></i> Calificaciones</h2><label class="sel-wrap"><span class="lbl">Periodo</span>${evalSelectHTML('ntEv', evId)}</label><span class="sp"></span>
     <button class="btn primary" id="ntNueva"><i class=i-plus></i> Actividad</button><button class="btn" id="ntDiaria" title="Valoración rápida de la sesión de hoy"><i class=i-zap></i> Valoración del día</button><button class="btn" id="ntCats"><i class=i-scale></i> Categorías</button><button class="btn" id="ntXls"><i class=i-download></i> Excel</button></div>
     ${cats.length ? `<p class="small muted">Ponderación: ${cats.map(c => { const subs = subcatsDe(c.id); return `<span style="color:hsl(${catHue(c.id)} 55% 40%)">■</span> ${esc(c.nombre)} ${fmtNum(c.peso)}%${subs.length ? ` (${subs.map(s => `${esc(s.nombre)} ${fmtNum(s.peso)}%`).join(', ')})` : ''}`; }).join(' · ')}${sumPesos !== 100 ? ` <span class="badge warn">Suma ${fmtNum(sumPesos)}%</span>` : ''} · La columna <b>Final</b> admite ajuste manual (vacía = media calculada).${TACTIL ? ' Toca el título de una actividad → «Calificar en lista» para poner notas con botones grandes.' : ''}</p>` : '<p class="small muted">Sin categorías: la media es la media simple. Configúralas en «Categorías».</p>'}
     ${acts.length || al.length ? `<div class="tbl-wrap"><table class="tbl" id="ntTbl"><thead><tr><th class="stk">Alumno <span class="muted small">(${al.length})</span></th>
@@ -1923,9 +1948,30 @@ function exportarNotas(cl, evId) {
    ===================================================================== */
 
 /* ============================ ANOTACIONES ============================ */
+/* ============================ LISTA Y ANOTACIONES ============================
+   Una sola pantalla para pasar lista y anotar. Arriba, los botones de asistencia
+   (Falta, Retraso…) y los de anotaciones. Dos formas de trabajar:
+   - Primero los alumnos: se seleccionan y se toca un botón.
+   - Primero la anotación: se toca un botón y luego los alumnos (tocar otra vez lo quita).
+   En cuanto se marca la asistencia de alguien, el resto de la clase queda como presente.
+   ============================================================================ */
+VIEWS.asistencia = m => { UI.view = 'anotaciones'; VIEWS.anotaciones(m); };
 VIEWS.anotaciones = m => {
   const cl = claseActual(); if (!cl) { m.innerHTML = sinClaseHTML(); return bindComunes(m); }
+  const modoVista = UI.sub.laModo || 'anotar';
+  const head = `<div class="view-h"><h2>Lista y anotaciones</h2><div class="seg"><button data-lm="anotar" class="${modoVista === 'anotar' ? 'on' : ''}">Pasar lista y anotar</button><button data-lm="resumen" class="${modoVista === 'resumen' ? 'on' : ''}">Resumen</button></div><span class="sp"></span>`;
+  if (modoVista === 'resumen') return listaResumen(m, cl, head);
   const f = UI.fecha, al = alumnosDe(cl.id), tipos = tiposAnot();
+  // sesiones de clase de ese día (para la lista)
+  const ses = sesionesClaseDia(cl.id, f), opts = ses.map(h => ({ v: h.inicio, t: `${h.inicio}–${h.fin}` }));
+  [...new Set(live('asistencia').filter(x => x.fecha === f && x.claseId === cl.id).map(x => x.sesion))].filter(x => !opts.some(o => o.v === x))
+    .forEach(x => opts.push({ v: x, t: x === 'unica' ? 'Lista guardada fuera del horario' : `${x} (ya no está en el horario)` }));
+  const hayLista = opts.length > 0;
+  let sesion = UI.sub.sesion; if (!opts.some(o => o.v === sesion)) sesion = hayLista ? opts[0].v : null; UI.sub.sesion = sesion;
+  const estado = a => { if (!hayLista) return ''; const x = get('asistencia', asisId(f, cl.id, sesion, a.id)); return x ? x.estado : ''; };
+  const setEstado = (alId, e) => { const id = asisId(f, cl.id, sesion, alId); if (!e) del('asistencia', id); else put('asistencia', { id, fecha: f, claseId: cl.id, sesion, alumnoId: alId, estado: e }); };
+  const completarPresentes = () => al.forEach(a => { if (!estado(a)) setEstado(a.id, 'P'); });
+  const ev = evalActual(), r = rango(ev ? ev.id : 'curso');
   UI.sub.anotSel = (UI.sub.anotSel || []).filter(id => al.some(a => a.id === id));
   const sel = new Set(UI.sub.anotSel);
   const rangoSel = UI.sub.anotRango || 'dia';
@@ -1933,54 +1979,105 @@ VIEWS.anotaciones = m => {
   const hoyDe = a => resumenAnot(a.id, cl.id, f, f);
   const cls = t => t.tipo === '+' ? 'pos' : t.tipo === '-' ? 'neg' : 'neu';
   const reg = live('anotaciones').filter(x => x.claseId === cl.id && x.fecha >= per.ini && x.fecha <= per.fin).sort((a, b) => (b.fecha + b.hora + b.ts).localeCompare(a.fecha + a.hora + a.ts));
-  // modo «primero la anotación»: se elige la anotación y se marcan los alumnos (tocar otra vez la quita)
-  const modoAcc = UI.sub.anotModo === 'accion';
-  const tipoAcc = modoAcc ? (tipos.find(t => t.id === UI.sub.anotTipo) || null) : null;
-  const marcas = al => tipoAcc ? live('anotaciones').filter(x => x.claseId === cl.id && x.fecha === f && x.alumnoId === al && x.tipoId === tipoAcc.id) : [];
-  m.innerHTML = `<div class="view-h"><h2><i class=i-note></i> Anotaciones</h2><span class="muted">${esc(cl.nombre)} · ${esc(fmtDate(f))}</span><span class="sp"></span>
-    <div class="seg" title="Cómo anotar"><button data-am="alumnos" class="${modoAcc ? '' : 'on'}">Primero los alumnos</button><button data-am="accion" class="${modoAcc ? 'on' : ''}">Primero la anotación</button></div>
-    <button class="btn small ghost" id="anEdit"><i class=i-edit></i> Editar botones</button></div>
-  <div class="sticky-bar"><div class="card" style="margin:0;padding:12px">
-    <div class="btn-row" style="margin-bottom:10px"><b id="anSelTxt"></b>${modoAcc ? (tipoAcc ? '<button class="btn small" id="anTodosAcc">Marcar a todos</button><button class="btn small" id="anNingunoAcc">Quitar a todos</button>' : '') : '<button class="btn small" id="anTodos">Todos</button><button class="btn small" id="anNinguno">Ninguno</button>'}
-      <input type="text" id="anTxt" placeholder="Comentario opcional…" style="flex:1;min-width:200px"></div>
-    <div class="chips" id="anChips">${tipos.map(t => `<button class="chip ${cls(t)} ${tipoAcc && tipoAcc.id === t.id ? 'on' : ''}" data-t="${t.id}" ${modoAcc ? `aria-pressed="${!!(tipoAcc && tipoAcc.id === t.id)}"` : ''}>${esc(t.icono || '')} ${esc(t.texto)}${t.conv ? ' <span class="small"><i class=i-scale></i></span>' : ''}</button>`).join('')}${modoAcc ? '' : '<button class="chip neu" data-t="_libre"><i class=i-edit></i> Solo comentario</button>'}</div>
+  // botón activo en «primero la anotación»: 'as:F' (asistencia) o el id de un tipo de anotación
+  // dos modos: «Lista» (tocar la foto alterna la asistencia) y «Anotar» (anotaciones y también asistencia)
+  const tab = hayLista && UI.sub.laTab !== 'anotar' ? 'lista' : 'anotar';
+  const pincel = tab === 'lista' && UI.sub.listaPincel && UI.sub.listaPincel !== 'P' ? UI.sub.listaPincel : null;
+  const modoAcc = tab === 'anotar' && UI.sub.anotModo === 'accion';
+  let acc = modoAcc ? UI.sub.anotTipo || null : null;
+  if (acc && acc.startsWith('as:') && !hayLista) acc = null;
+  if (acc && !acc.startsWith('as:') && !tipos.some(t => t.id === acc)) acc = null;
+  const accEst = acc && acc.startsWith('as:') ? acc.slice(3) : null, tipoAcc = acc && !accEst ? tipos.find(t => t.id === acc) : null;
+  const marcas = alId => tipoAcc ? live('anotaciones').filter(x => x.claseId === cl.id && x.fecha === f && x.alumnoId === alId && x.tipoId === tipoAcc.id) : [];
+  const marcado = a => accEst ? estado(a) === accEst : marcas(a.id).length > 0;
+  const ESTB = ['F', 'R', 'J', 'A', 'P'];
+  const c = { P: 0, F: 0, R: 0, J: 0, A: 0, '': 0 }; al.forEach(a => c[estado(a)]++);
+  const listaHecha = hayLista && c[''] < al.length;
+  const fest = esFestivo(f), dS = weekday(f);
+  const sinClaseTxt = dS > 5 ? 'Fin de semana: no hay lista que pasar.' : fest ? `${fest.motivo || 'Día no lectivo'}: no hay clase.` : `Según tu horario, ${cl.nombre} no tiene clase este día. Puedes hacer anotaciones, pero no pasar lista.`;
+  const asOn = tab === 'lista' || modoAcc || sel.size > 0;
+  m.innerHTML = head + (hayLista ? (opts.length > 1 ? `<label class="sel-wrap"><span class="lbl">Sesión</span><select id="asSes">${opts.map(o => `<option value="${esc(o.v)}" ${o.v === sesion ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></label>` : `<span class="muted">Sesión ${esc(opts[0].t)}</span>`) : '') + `</div>
+  ${!hayLista ? `<div class="card aviso-sin">${esc(sinClaseTxt)} ${(() => { const b = p => { let d = f; for (let k = 0; k < 60; k++) { d = addDays(d, p); if (tipoDia(d) === 'lectivo' && sesionesClaseDia(cl.id, d).length) return d; } return null; }; const a1 = b(-1), a2 = b(1); return `${a1 ? `<button class="btn small" data-ir="${a1}">‹ ${esc(fmtDate(a1, { weekday: 'short', day: 'numeric', month: 'short' }))}</button>` : ''}${a2 ? `<button class="btn small" data-ir="${a2}">${esc(fmtDate(a2, { weekday: 'short', day: 'numeric', month: 'short' }))} ›</button>` : ''}`; })()}</div>` : ''}
+  <div class="sticky-bar"><div class="card la-panel la-${tab}" style="margin:0;padding:12px">
+    ${tab === 'anotar' ? `<div class="btn-row" style="margin-bottom:10px"><b id="anSelTxt"></b>
+      ${modoAcc ? (tipoAcc ? '<button class="btn small" id="anTodosAcc">Marcar a todos</button><button class="btn small" id="anNingunoAcc">Quitar a todos</button>' : '') : '<button class="btn small" id="anTodos">Todos</button><button class="btn small" id="anNinguno">Ninguno</button>'}
+      <input type="text" id="anTxt" placeholder="Comentario opcional para la anotación…" style="flex:1;min-width:200px">
+      <div class="seg seg-sm" title="Cómo anotar"><button data-am="alumnos" class="${modoAcc ? '' : 'on'}">Primero los alumnos</button><button data-am="accion" class="${modoAcc ? 'on' : ''}">Primero la anotación</button></div></div>` : `<div class="btn-row la-ayuda" style="margin-bottom:10px"><b id="anSelTxt"></b></div>`}
+    <div class="chips chips-as ${asOn ? '' : 'apagada'}" id="asChips"><button class="tab-chip ${tab === 'lista' ? 'on' : ''}" data-tab="lista" ${hayLista ? '' : 'disabled title="Este día no hay clase con este grupo"'} aria-pressed="${tab === 'lista'}"><i class=i-check></i> Lista</button>${!hayLista ? '<span class="muted small">Sin clase este día</span>' : ''}${hayLista ? `${ESTB.filter(e => tab === 'anotar' && !modoAcc || e !== 'P').map(e => `<button class="chip as-${EST[e].c} ${accEst === e || pincel === e ? 'on' : ''}" data-as="${e}" ${modoAcc || tab === 'lista' ? `aria-pressed="${accEst === e || pincel === e}"` : ''}><b>${EST[e].s}</b> ${EST[e].t}</button>`).join('')}
+      <span class="sp"></span><span class="as-est">${listaHecha ? `<span class="badge ok">${c.P} ✓</span>${c.F ? `<span class="badge bad">${c.F} F</span>` : ''}${c.R ? `<span class="badge warn">${c.R} R</span>` : ''}${c.J ? `<span class="badge info">${c.J} FJ</span>` : ''}${c.A ? `<span class="badge neutral">${c.A} AC</span>` : ''}` : '<span class="badge">Lista pendiente</span>'}</span>
+      ${listaHecha ? '<button class="btn small ghost" id="asLimpiar">Borrar lista</button>' : '<button class="btn small primary" id="asTodos">✓ Todos presentes</button>'}` : ''}</div>
+    <div class="chips ${tab === 'anotar' ? '' : 'apagada'}" id="anChips"><button class="tab-chip ${tab === 'anotar' ? 'on' : ''}" data-tab="anotar" aria-pressed="${tab === 'anotar'}"><i class=i-note></i> Anotar</button>${tipos.map(t => `<button class="chip ${cls(t)} ${tipoAcc && tipoAcc.id === t.id ? 'on' : ''}" data-t="${t.id}" ${modoAcc ? `aria-pressed="${!!(tipoAcc && tipoAcc.id === t.id)}"` : ''}>${esc(t.icono || '')} ${esc(t.texto)}${t.conv ? ' <span class="small"><i class=i-scale></i></span>' : ''}</button>`).join('')}${modoAcc ? '' : '<button class="chip neu" data-t="_libre"><i class=i-edit></i> Solo comentario</button>'}<button class="chip ghost-chip" id="anEdit" title="Editar los botones de anotación"><i class=i-edit></i></button></div>
   </div></div>
-  <p class="small muted">${modoAcc ? `1) Toca la anotación · 2) toca los alumnos a los que se aplica; tocar otra vez a un alumno la quita.` : '1) Toca uno o varios alumnos · 2) toca la anotación.'} Se registra con la fecha seleccionada${f === todayStr() ? ' y la hora actual' : ''}.</p>
-  <div class="grid-al ${modoAcc && !tipoAcc ? 'apagado' : ''}" id="anGrid">${al.map(a => { const h = hoyDe(a), mk = marcas(a.id).length; return `<div class="al-card ${!modoAcc && sel.has(a.id) ? 'sel' : ''} ${mk ? 'marcado ' + cls(tipoAcc) : ''}" data-al="${a.id}" ${modoAcc ? `role="button" aria-pressed="${!!mk}"` : ''}>${mk ? `<span class="st">✓${mk > 1 ? mk : ''}</span>` : ''}${fotoHTML(a, 'lg')}<div class="nm">${esc(a.nombre)}<small>${esc(a.apellidos)}</small></div><div class="mini">${h.pos ? `<span class="badge ok">+${h.pos}</span>` : ''}${h.neg ? `<span class="badge bad">−${h.neg}</span>` : ''}${h.neu ? `<span class="badge">${h.neu}</span>` : ''}</div></div>`; }).join('')}</div>
-  <div class="card" style="margin-top:16px"><div class="view-h" style="margin-bottom:6px"><h3 style="margin:0">Registro</h3><div class="seg">${[['dia', 'Este día'], ['semana', '7 días'], ['eval', 'Evaluación']].map(([k, t]) => `<button data-r="${k}" class="${rangoSel === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="sp"></span><button class="btn small" id="anXls"><i class=i-download></i> Excel (todas mis clases)</button></div>
+  <p class="small muted">${tab === 'lista' ? (pincel ? `Cada foto que toques queda como «${EST[pincel].t}»; tocarla otra vez la deja en presente. Vuelve a pulsar «${EST[pincel].t}» para alternar de nuevo.` : 'Toca la foto para alternar: Falta → Justificada → Retraso → Actividad → Presente. Si prefieres marcar siempre lo mismo, pulsa antes uno de los botones de la lista.') + ' Al marcar la primera falta, el resto de la clase queda como presente.' : modoAcc ? '1) Toca un botón (Falta, Participa…) · 2) toca los alumnos a los que se aplica; tocar otra vez lo quita.' : '1) Toca uno o varios alumnos · 2) toca un botón de la lista o de anotar.'}</p>
+  <div class="grid-al ${modoAcc && !acc ? 'apagado' : ''}" id="anGrid">${al.map(a => { const e = estado(a), h = hoyDe(a), mk = modoAcc && marcado(a), fs = resumenAsis(a.id, cl.id, r.ini, r.fin).F;
+    return `<div class="al-card ${e && e !== 'P' ? EST[e].c : e === 'P' ? 'pres' : ''} ${tab === 'anotar' && !modoAcc && sel.has(a.id) ? 'sel' : ''} ${mk ? 'marcado ' + (tipoAcc ? cls(tipoAcc) : 'as') : ''}" data-al="${a.id}" ${modoAcc ? `role="button" aria-pressed="${!!mk}"` : ''}>
+      ${e ? `<span class="st" title="${esc(EST[e].t)}">${EST[e].s}</span>` : ''}${mk && tipoAcc ? `<span class="mk">✓${marcas(a.id).length > 1 ? marcas(a.id).length : ''}</span>` : ''}
+      ${fotoHTML(a, 'lg')}<div class="nm">${esc(a.nombre)}<small>${esc(a.apellidos)}</small></div>
+      <div class="mini">${a.neae ? '<span class="neae-dot">NEAE</span>' : ''}${fs ? `<span class="badge ${fs >= cfg().umbralFaltas ? 'bad' : ''}" title="Faltas sin justificar en ${esc(r.nombre)}">${fs}F</span>` : ''}${h.pos ? `<span class="badge ok">+${h.pos}</span>` : ''}${h.neg ? `<span class="badge bad">−${h.neg}</span>` : ''}${h.neu ? `<span class="badge">${h.neu}</span>` : ''}</div></div>`; }).join('')}</div>
+  ${al.length ? '' : '<div class="card empty">Esta clase no tiene alumnos. Revisa la clase en Ajustes.</div>'}
+  <div class="card" style="margin-top:16px"><div class="view-h" style="margin-bottom:6px"><h3 style="margin:0">Anotaciones</h3><div class="seg">${[['dia', 'Este día'], ['semana', '7 días'], ['eval', 'Evaluación']].map(([k, t]) => `<button data-r="${k}" class="${rangoSel === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="sp"></span><button class="btn small" id="anXls"><i class=i-download></i> Exportar (todas mis clases)</button></div>
     ${reg.length ? reg.map(x => { const a = get('alumnos', x.alumnoId), t = get('tiposAnot', x.tipoId); return a ? `<div class="anot-li"><span class="when">${fmtShort(x.fecha)} ${esc(x.hora || '')}</span>${fotoHTML(a, 'sm')}<b class="nowrap">${esc(nombreAl(a))}</b><span class="what ${t ? 'tag-' + cls(t) : ''}">${esc(anotTexto(x))}</span><button class="btn icon ghost small" data-delan="${x.id}" aria-label="Borrar"><i class=i-trash></i></button></div>` : ''; }).join('') : '<p class="muted">Sin anotaciones en este periodo.</p>'}
   </div>`;
+  const hora = f === todayStr() ? nowTime() : '';
+  const anotar = (alId, tipoId, texto) => put('anotaciones', { fecha: f, hora, claseId: cl.id, alumnoId: alId, tipoId: tipoId === '_libre' ? '' : tipoId, tipoTexto: tipoId === '_libre' ? 'Nota' : '', texto });
+  const reRender = () => { const t0 = $('#anTxt'), txt = t0 ? t0.value : ''; render(); const t = $('#anTxt'); if (t) t.value = txt; };
+  $$('[data-tab]', m).forEach(b => b.onclick = () => { UI.sub.laTab = b.dataset.tab; UI.sub.listaPincel = null; UI.sub.anotSel = []; render(); });
+  $$('[data-lm]', m).forEach(b => b.onclick = () => { UI.sub.laModo = b.dataset.lm; render(); });
   $$('[data-am]', m).forEach(b => b.onclick = () => { UI.sub.anotModo = b.dataset.am; UI.sub.anotSel = []; render(); });
-  if (modoAcc) {
-    const n = al.filter(a => marcas(a.id).length).length;
-    $('#anSelTxt').textContent = tipoAcc ? `${tipoAcc.icono || ''} ${tipoAcc.texto}: ${n} alumno${n === 1 ? '' : 's'} este día`.trim() : 'Elige primero una anotación';
-    const hora = f === todayStr() ? nowTime() : '';
-    const anotar = alId => put('anotaciones', { fecha: f, hora, claseId: cl.id, alumnoId: alId, tipoId: tipoAcc.id, tipoTexto: '', texto: $('#anTxt').value.trim() });
-    $('#anChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; UI.sub.anotTipo = UI.sub.anotTipo === b.dataset.t ? null : b.dataset.t; render(); };
+  $$('[data-ir]', m).forEach(b => b.onclick = () => { UI.fecha = b.dataset.ir; UI.sub.sesion = null; render(); });
+  const ss = $('#asSes'); if (ss) ss.onchange = e => { UI.sub.sesion = e.target.value; render(); };
+  const bt = $('#asTodos'); if (bt) bt.onclick = () => { completarPresentes(); render(); toast('Lista guardada: todos presentes', 'ok', null, 1800); };
+  const bl = $('#asLimpiar'); if (bl) bl.onclick = async () => { if (await confirmDlg('¿Borrar la lista de esta sesión?', 'Borrar', 'danger')) { al.forEach(a => setEstado(a.id, '')); render(); } };
+  if (tab === 'lista') {
+    const txt = $('#anSelTxt'); txt.textContent = pincel ? `Tocar la foto marca: ${EST[pincel].t}` : listaHecha ? `${c.P} presentes${c.F ? ` · ${c.F} faltas` : ''}${c.R ? ` · ${c.R} retrasos` : ''}${c.J ? ` · ${c.J} justificadas` : ''}${c.A ? ` · ${c.A} en actividad` : ''}` : 'Toca la foto del alumno para marcar la falta';
+    $('#asChips').onclick = e => { if (e.target.closest('[data-tab],#asTodos,#asLimpiar')) return; const b = e.target.closest('.chip[data-as]'); if (!b) return; UI.sub.listaPincel = UI.sub.listaPincel === b.dataset.as ? null : b.dataset.as; render(); };
+    $('#anChips').onclick = e => { if (e.target.closest('[data-tab],#anEdit')) return; if (e.target.closest('.chip[data-t]')) { UI.sub.laTab = 'anotar'; UI.sub.listaPincel = null; render(); } };
     $('#anGrid').onclick = e => {
-      const c = e.target.closest('.al-card'); if (!c) return;
-      if (!tipoAcc) { toast('Elige primero la anotación', 'err'); return; }
-      const ya = marcas(c.dataset.al);
-      if (ya.length) del('anotaciones', ya.sort((a, b) => (b.ts || 0) - (a.ts || 0))[0].id); else anotar(c.dataset.al);
-      const txt = $('#anTxt').value; render(); $('#anTxt').value = txt;
+      const card = e.target.closest('.al-card'); if (!card) return;
+      const a = get('alumnos', card.dataset.al); completarPresentes();
+      const e0 = estado(a); setEstado(a.id, pincel ? (e0 === pincel ? 'P' : pincel) : CICLO[e0 || 'P']);
+      const sc = $('#main').scrollTop; render(); $('#main').scrollTop = sc;
     };
-    const t1 = $('#anTodosAcc'); if (t1) t1.onclick = () => { al.filter(a => !marcas(a.id).length).forEach(a => anotar(a.id)); render(); };
+  } else if (modoAcc) {
+    const n = al.filter(marcado).length;
+    $('#anSelTxt').textContent = accEst ? `${EST[accEst].t}: ${n} alumno${n === 1 ? '' : 's'}` : tipoAcc ? `${tipoAcc.icono || ''} ${tipoAcc.texto}: ${n} alumno${n === 1 ? '' : 's'} este día`.trim() : 'Elige primero un botón';
+    const elegir = e => { const b = e.target.closest('.chip[data-t],.chip[data-as]'); if (!b) return; const k = b.dataset.as ? 'as:' + b.dataset.as : b.dataset.t; UI.sub.anotTipo = UI.sub.anotTipo === k ? null : k; render(); };
+    $('#anChips').onclick = e => { if (e.target.closest('#anEdit,[data-tab]')) return; elegir(e); };
+    const ac = $('#asChips'); if (ac) ac.onclick = e => { if (e.target.closest('#asTodos,#asLimpiar,[data-tab]')) return; elegir(e); };
+    $('#anGrid').onclick = e => {
+      const card = e.target.closest('.al-card'); if (!card) return;
+      if (!acc) { toast('Elige primero un botón', 'err'); return; }
+      const a = get('alumnos', card.dataset.al);
+      if (accEst) { completarPresentes(); setEstado(a.id, estado(a) === accEst ? 'P' : accEst); }
+      else { const ya = marcas(a.id); if (ya.length) del('anotaciones', ya.sort((x, y) => (y.ts || 0) - (x.ts || 0))[0].id); else anotar(a.id, tipoAcc.id, $('#anTxt').value.trim()); }
+      reRender();
+    };
+    const t1 = $('#anTodosAcc'); if (t1) t1.onclick = () => { al.filter(a => !marcas(a.id).length).forEach(a => anotar(a.id, tipoAcc.id, $('#anTxt').value.trim())); reRender(); };
     const t2 = $('#anNingunoAcc'); if (t2) t2.onclick = async () => { const l = al.flatMap(a => marcas(a.id)); if (!l.length) return; if (await confirmDlg(`¿Quitar «${esc(tipoAcc.texto)}» a los ${al.filter(a => marcas(a.id).length).length} alumnos de este día?`, 'Quitar', 'danger')) { l.forEach(x => del('anotaciones', x.id)); render(); } };
-  }
-  const upd = () => { if (modoAcc) return; $('#anSelTxt').textContent = sel.size ? `${sel.size} seleccionado${sel.size > 1 ? 's' : ''}` : 'Ningún alumno seleccionado'; $$('#anChips .chip').forEach(c => c.disabled = !sel.size); UI.sub.anotSel = [...sel]; };
-  upd();
-  if (!modoAcc) {
-  $('#anGrid').onclick = e => { const c = e.target.closest('.al-card'); if (!c) return; const id = c.dataset.al; sel.has(id) ? sel.delete(id) : sel.add(id); c.classList.toggle('sel'); upd(); };
-  $('#anTodos').onclick = () => { al.forEach(a => sel.add(a.id)); $$('#anGrid .al-card').forEach(c => c.classList.add('sel')); upd(); };
-  $('#anNinguno').onclick = () => { sel.clear(); $$('#anGrid .al-card').forEach(c => c.classList.remove('sel')); upd(); };
-  $('#anChips').onclick = e => {
-    const b = e.target.closest('.chip'); if (!b || !sel.size) return;
-    const texto = $('#anTxt').value.trim(); if (b.dataset.t === '_libre' && !texto) { toast('Escribe el comentario primero', 'err'); $('#anTxt').focus(); return; }
-    const hora = f === todayStr() ? nowTime() : '', ids = [];
-    for (const alId of sel) ids.push(put('anotaciones', { fecha: f, hora, claseId: cl.id, alumnoId: alId, tipoId: b.dataset.t === '_libre' ? '' : b.dataset.t, tipoTexto: b.dataset.t === '_libre' ? 'Nota' : '', texto }).id);
-    const n = sel.size, t = get('tiposAnot', b.dataset.t); sel.clear(); UI.sub.anotSel = []; render();
-    toast(`${t ? esc(t.icono + ' ' + t.texto) : '<i class=i-edit></i> Nota'} · ${n} alumno${n > 1 ? 's' : ''}`, 'ok', { label: 'Deshacer', fn: () => { ids.forEach(id => del('anotaciones', id)); render(); } });
-  };
+  } else {
+    const upd = () => { $('#anSelTxt').textContent = sel.size ? `${sel.size} seleccionado${sel.size > 1 ? 's' : ''}` : 'Toca uno o varios alumnos'; $('#asChips').classList.toggle('apagada', !sel.size); UI.sub.anotSel = [...sel]; };
+    const sinSel = () => { toast('Toca primero uno o varios alumnos', 'err', null, 1800); };
+    upd();
+    $('#anGrid').onclick = e => { const card = e.target.closest('.al-card'); if (!card) return; const id = card.dataset.al; sel.has(id) ? sel.delete(id) : sel.add(id); card.classList.toggle('sel'); upd(); };
+    $('#anTodos').onclick = () => { al.forEach(a => sel.add(a.id)); $$('#anGrid .al-card').forEach(x => x.classList.add('sel')); upd(); };
+    $('#anNinguno').onclick = () => { sel.clear(); $$('#anGrid .al-card').forEach(x => x.classList.remove('sel')); upd(); };
+    const ac = $('#asChips');
+    if (ac) ac.onclick = e => {
+      if (e.target.closest('[data-tab],#asTodos,#asLimpiar')) return;
+      const b = e.target.closest('.chip[data-as]'); if (!b) return; if (!sel.size) return sinSel();
+      const antes = al.map(a => [a.id, estado(a)]), est = b.dataset.as, n = sel.size;
+      completarPresentes(); for (const id of sel) setEstado(id, est);
+      sel.clear(); UI.sub.anotSel = []; render();
+      toast(`${EST[est].t} · ${n} alumno${n > 1 ? 's' : ''}`, 'ok', { label: 'Deshacer', fn: () => { antes.forEach(([id, e0]) => setEstado(id, e0)); render(); } });
+    };
+    $('#anChips').onclick = e => {
+      if (e.target.closest('#anEdit,[data-tab]')) return;
+      const b = e.target.closest('.chip[data-t]'); if (!b) return; if (!sel.size) return sinSel();
+      const texto = $('#anTxt').value.trim(); if (b.dataset.t === '_libre' && !texto) { toast('Escribe el comentario primero', 'err'); $('#anTxt').focus(); return; }
+      const ids = [...sel].map(alId => anotar(alId, b.dataset.t, texto).id);
+      const n = sel.size, t = get('tiposAnot', b.dataset.t); sel.clear(); UI.sub.anotSel = []; render();
+      toast(`${t ? esc(t.icono + ' ' + t.texto) : '<i class=i-edit></i> Nota'} · ${n} alumno${n > 1 ? 's' : ''}`, 'ok', { label: 'Deshacer', fn: () => { ids.forEach(id => del('anotaciones', id)); render(); } });
+    };
   }
   $$('[data-r]', m).forEach(b => b.onclick = () => { UI.sub.anotRango = b.dataset.r; render(); });
   $$('[data-delan]', m).forEach(b => b.onclick = () => { const x = get('anotaciones', b.dataset.delan); del('anotaciones', b.dataset.delan); render(); toast('Anotación borrada', '', { label: 'Deshacer', fn: () => { put('anotaciones', Object.assign({}, x)); render(); } }); });
@@ -1988,6 +2085,25 @@ VIEWS.anotaciones = m => {
   $('#anXls').onclick = () => exportarAnotaciones(per);
   bindComunes(m);
 };
+// Resumen del periodo: asistencia y anotaciones de cada alumno
+function listaResumen(m, cl, head) {
+  const evId = UI.sub.asisEval || (evalActual() ? evalActual().id : 'curso'), r = rango(evId), c = cfg();
+  const rows = alumnosDe(cl.id).map(a => ({ a, s: resumenAsis(a.id, cl.id, r.ini, r.fin), n: resumenAnot(a.id, cl.id, r.ini, r.fin) }));
+  const sesiones = new Set(live('asistencia').filter(x => x.claseId === cl.id && x.fecha >= r.ini && x.fecha <= r.fin).map(x => x.fecha + x.sesion)).size;
+  m.innerHTML = head + `<label class="sel-wrap"><span class="lbl">Periodo</span>${evalSelectHTML('asEv', evId)}</label><button class="btn" id="asXls"><i class=i-download></i> Exportar</button></div>
+  <p class="muted small">${sesiones} sesiones con lista en ${esc(r.nombre)} · Aviso a partir de ${c.umbralFaltas} faltas sin justificar.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th class="stk">Alumno</th><th>✓</th><th>F</th><th>FJ</th><th>R</th><th>AC</th><th>% asistencia</th><th title="Anotaciones positivas">+</th><th title="Anotaciones negativas">−</th><th title="Otras anotaciones">Otras</th><th></th></tr></thead><tbody>
+  ${rows.map(({ a, s, n }) => `<tr><td class="stk"><div class="al-cell" data-ficha="${a.id}">${fotoHTML(a, 'sm')}${esc(nombreLista(a))}</div></td><td>${s.P}</td><td class="${s.F ? 'g-bad' : ''}"><b>${s.F}</b></td><td>${s.J}</td><td>${s.R}</td><td>${s.A}</td><td>${s.pct == null ? '—' : s.pct + '%'}</td><td class="${n.pos ? 'g-good' : ''}">${n.pos}</td><td class="${n.neg ? 'g-bad' : ''}">${n.neg}</td><td>${n.neu}</td><td>${s.F >= c.umbralFaltas ? '<span class="badge bad">Aviso de faltas</span>' : ''}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  $('#asEv').onchange = e => { UI.sub.asisEval = e.target.value; render(); };
+  $$('[data-lm]', m).forEach(b => b.onclick = () => { UI.sub.laModo = b.dataset.lm; render(); });
+  $('#asXls').onclick = () => {
+    const aoa = [['Apellidos', 'Nombre', 'Presente', 'Falta', 'Falta justificada', 'Retraso', 'Actividad', 'Sesiones', '% asistencia', 'Anotaciones +', 'Anotaciones −', 'Otras anotaciones']].concat(rows.map(({ a, s, n }) => [a.apellidos, a.nombre, s.P, s.F, s.J, s.R, s.A, s.total, s.pct, n.pos, n.neg, n.neu]));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Lista y anotaciones');
+    XLSX.writeFile(wb, `lista_y_anotaciones_${norm(cl.nombre).replace(/ /g, '_')}_${norm(r.nombre).replace(/ /g, '_')}.xlsx`);
+  };
+  bindComunes(m);
+}
 function exportarAnotaciones(per) {
   const rows = live('anotaciones').filter(x => x.fecha >= per.ini && x.fecha <= per.fin).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
   const aoa = [['Fecha', 'Hora', 'Clase', 'Grupo', 'Apellidos', 'Nombre', 'Tipo', 'Anotación', 'Comentario', 'Convivencia']];
@@ -2544,7 +2660,7 @@ function aplicarTema() { document.documentElement.dataset.theme = cfg().tema; }
   });
   aplicarTema();
   $('#sidenav').onclick = e => { const b = e.target.closest('.nav-item'); if (b) go(b.dataset.view); };
-  $('#selClase').onchange = e => { UI.claseId = e.target.value; UI.sub.anotSel = []; render(); };
+  $('#selClase').onchange = e => { UI.claseId = e.target.value; UI.sub.anotSel = []; if (UI.view === 'programacion') UI.sub.progIrHoy = true; render(); };
   $('#selFecha').onchange = e => { if (e.target.value) { UI.fecha = e.target.value; render(); } };
   const mover = n => { let f = addDays(UI.fecha, n); while (weekday(f) > 5) f = addDays(f, n); UI.fecha = f; render(); };
   $('#datePrev').onclick = () => mover(-1); $('#dateNext').onclick = () => mover(1);
@@ -3195,6 +3311,7 @@ function filasProgramacion(cl) {
 VIEWS.programacion = m => {
   const cl = claseActual(); if (!cl) { m.innerHTML = sinClaseHTML(); bindComunes(m); return; }
   const hoy = todayStr(), dias = diasClase(cl), filas = filasProgramacion(cl);
+  const proxF = filas.some(x => x.f === hoy) ? null : (filas.find(x => x.f > hoy) || {}).f; // sin clase hoy: se destaca la próxima
   const evs = evaluaciones(), filtro = UI.sub.progEv || 'todo';
   const r = filtro === 'todo' ? null : get('evaluaciones', filtro);
   const vis = r ? filas.filter(x => x.f >= r.inicio && x.f <= r.fin) : filas;
@@ -3208,7 +3325,7 @@ VIEWS.programacion = m => {
     ${evalSelectHTML('progEv', filtro === 'todo' ? 'curso' : filtro)}
     <button class="btn" id="prHoy">Ir a hoy</button>
     <button class="btn primary" id="prDictar" title="Dictar el seguimiento de la sesión de hoy (o de la última)"><i class=i-mic></i> Dictar</button>
-    <button class="btn" id="prImp"><i class=i-upload></i> Importar</button><button class="btn" id="prXls" title="Descarga la programación en Excel; también sirve de plantilla para rellenarla e importarla"><i class=i-download></i> Excel</button><button class="btn" id="prPrint"><i class=i-print></i> Imprimir</button></div>
+    <button class="btn" id="prTareas" title="Tareas de ${esc(cl.materia || cl.nombre)}, compartidas por todos sus grupos"><i class=i-list></i> Tareas</button><button class="btn" id="prImp"><i class=i-upload></i> Importar</button><button class="btn" id="prXls" title="Descarga la programación en Excel; también sirve de plantilla para rellenarla e importarla"><i class=i-download></i> Exportar</button><button class="btn" id="prPrint"><i class=i-print></i> Imprimir</button></div>
   <div class="card prog-cab">
     <div class="prog-dias"><span class="lbl">Sesiones semanales de ${esc(cl.nombre)} según tu horario</span>
       <div class="dias-sel">${horas.length ? horas.map(h => `<span class="dia-b on">${esc(franjaTxt(h))}</span>`).join('') : '<span class="small" style="color:var(--bad)">Esta clase no está en tu horario.</span>'}<button class="btn small ghost" id="prIrHorario"><i class=i-clock></i> ${horas.length ? 'Cambiar en Horario' : 'Añadirla al horario'}</button></div>
@@ -3221,12 +3338,12 @@ VIEWS.programacion = m => {
     <thead><tr><th class="c-n">Nº sesión</th><th class="c-ev">Ev.</th><th class="c-f">Fecha</th><th class="c-ud">UD</th><th>Descripción</th><th class="c-val">Valoración de la sesión</th><th class="c-obs">Observaciones</th></tr></thead>
     <tbody>${vis.map(({ f, rec, num, prevista }) => {
       const v = valoracion(rec.val), evd = eventosDe(f);
-      return `<tr data-f="${f}" class="${f === hoy ? 'hoy' : ''} ${f > hoy ? 'futura' : ''} ${rec.sinClase ? 'sin' : ''}" ${v ? `style="--val:${v.c}"` : ''}>
+      return `<tr data-f="${f}" class="${f === hoy ? 'hoy' : f === proxF ? 'hoy proxima' : ''} ${f > hoy ? 'futura' : ''} ${rec.sinClase ? 'sin' : ''}" ${v ? `style="--val:${v.c}"` : ''}>
         <td class="c-n">${num}${!prevista ? '<br><span class="small muted" title="Este día ya no está entre los días de clase">fuera</span>' : ''}</td>
         <td class="c-ev">${esc(evCorta(f))}</td>
         <td class="c-f"><b>${esc(fmtDate(f, { day: 'numeric', month: 'numeric', year: '2-digit' }))}</b><br><span class="small muted">${esc(DIAS[weekday(f)])}</span></td>
         <td class="c-ud"><input type="text" list="udList" data-k="ud" value="${esc(rec.ud || '')}" aria-label="Unidad didáctica"></td>
-        <td class="c-desc">${evd.length ? `<div class="pr-evs">${evd.map(e => `<span class="cal-ev" style="--ev:${tipoEv(e.tipo).c}">${esc(tipoEv(e.tipo).t)}: ${esc(tituloEv(e))}</span>`).join('')}</div>` : ''}
+        <td class="c-desc">${tareasCeldaHTML(cl, f, rec)}${evd.length ? `<div class="pr-evs">${evd.map(e => `<span class="cal-ev" style="--ev:${tipoEv(e.tipo).c}">${esc(tipoEv(e.tipo).t)}: ${esc(tituloEv(e))}</span>`).join('')}</div>` : ''}
           <textarea data-k="desc" rows="1" aria-label="Descripción" placeholder="${rec.sinClase ? 'Motivo (excursión, huelga…)' : f <= hoy ? 'Qué se hizo' : 'Qué está previsto'}">${esc(rec.desc || '')}</textarea>
           <div class="pr-acc"><label class="pr-sin small"><input type="checkbox" data-k="sinClase" ${rec.sinClase ? 'checked' : ''}> No hubo clase</label><button class="btn icon ghost small pr-mic" data-mic="${f}" title="Dictar el seguimiento de esta sesión" aria-label="Dictar el seguimiento de esta sesión"><i class=i-mic></i></button></div></td>
         <td class="c-val"><select data-k="val" aria-label="Valoración de la sesión"><option value="">—</option>${VALORACIONES.map(x => `<option value="${x.v}" ${Number(rec.val) === x.v ? 'selected' : ''}>${x.v} · ${x.t}</option>`).join('')}</select></td>
@@ -3236,19 +3353,21 @@ VIEWS.programacion = m => {
   const sel = $('#progEv', m); sel.onchange = () => { UI.sub.progEv = sel.value === 'curso' ? 'todo' : sel.value; render(); };
   m.querySelectorAll('#prIrHorario,[data-irh2]').forEach(b => b.onclick = () => go('horario'));
   $('#prImp', m).onclick = () => importarProgramacion(cl);
+  $('#prTareas', m).onclick = () => gestionarTareas(cl);
+  bindTareasCeldas(m, cl);
   const crece = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
   // guardado con espera por celda (no se pierde nada al saltar de una fila a otra) y al salir del campo
   const pend = {};
   const grabar = (f, k, v) => { const ex = sesionRec(cl.id, f); put('sesiones', Object.assign({ claseId: cl.id, fecha: f }, ex || {}, { [k]: v })); flush(); };
   const guardar = (f, k, v, ya = false) => { clearTimeout(pend[f + k]); if (ya) grabar(f, k, v); else pend[f + k] = setTimeout(() => grabar(f, k, v), 300); };
   m.querySelectorAll('.prog textarea').forEach(t => { crece(t); t.oninput = () => { crece(t); guardar(t.closest('tr').dataset.f, t.dataset.k, t.value); }; t.onchange = () => guardar(t.closest('tr').dataset.f, t.dataset.k, t.value, true); });
-  m.querySelectorAll('.prog input[type=text]').forEach(t => { t.oninput = () => guardar(t.closest('tr').dataset.f, 'ud', t.value.trim()); t.onchange = () => guardar(t.closest('tr').dataset.f, 'ud', t.value.trim(), true); });
+  [...m.querySelectorAll('.prog input[type=text]')].filter(t => !t.closest('.pr-tareas')).forEach(t => { t.oninput = () => guardar(t.closest('tr').dataset.f, 'ud', t.value.trim()); t.onchange = () => guardar(t.closest('tr').dataset.f, 'ud', t.value.trim(), true); });
   m.querySelectorAll('.prog select').forEach(t => t.onchange = () => {
     const tr = t.closest('tr'), v = valoracion(t.value);
     tr.style.setProperty('--val', v ? v.c : ''); if (!v) tr.style.removeProperty('--val');
     guardar(tr.dataset.f, 'val', t.value ? Number(t.value) : '', true);
   });
-  m.querySelectorAll('.prog input[type=checkbox]').forEach(t => t.onchange = () => {
+  [...m.querySelectorAll('.prog input[type=checkbox]')].filter(t => !t.closest('.pr-tareas')).forEach(t => t.onchange = () => {
     const f = t.closest('tr').dataset.f, ex = sesionRec(cl.id, f);
     put('sesiones', Object.assign({ claseId: cl.id, fecha: f }, ex || {}, { sinClase: t.checked })); flush(); render();
   });
@@ -3271,17 +3390,19 @@ VIEWS.programacion = m => {
   bindComunes(m);
 };
 function exportarProgramacion(cl, filas, r) {
-  const aoa = [['Nº sesión', 'Ev.', 'Fecha', 'Día', 'UD', 'Descripción', 'Valoración de la sesión', 'Observaciones']];
-  filas.forEach(({ f, rec, num }) => { const v = valoracion(rec.val); aoa.push([num || 'Sin clase', evCorta(f), f.split('-').reverse().join('/'), DIAS[weekday(f)], rec.ud || '', rec.desc || '', v ? `${v.v} ${v.t}` : '', rec.obs || '']); });
+  filas = filas.map(x => Object.assign({}, x, { rec: sesionRec(cl.id, x.f) || x.rec })); // lo último guardado, aunque no se haya repintado
+  const aoa = [['Nº sesión', 'Ev.', 'Fecha', 'Día', 'UD', 'Tareas', 'Descripción', 'Valoración de la sesión', 'Observaciones']];
+  filas.forEach(({ f, rec, num }) => { const v = valoracion(rec.val); aoa.push([num || 'Sin clase', evCorta(f), f.split('-').reverse().join('/'), DIAS[weekday(f)], rec.ud || '', tareasDeSesion(rec).map(t => t.nombre).join('; '), rec.desc || '', v ? `${v.v} ${v.t}` : '', rec.obs || '']); });
   const ws = XLSX.utils.aoa_to_sheet(aoa);
-  ws['!cols'] = [{ wch: 9 }, { wch: 5 }, { wch: 11 }, { wch: 10 }, { wch: 12 }, { wch: 60 }, { wch: 14 }, { wch: 40 }];
+  ws['!cols'] = [{ wch: 9 }, { wch: 5 }, { wch: 11 }, { wch: 10 }, { wch: 12 }, { wch: 32 }, { wch: 60 }, { wch: 14 }, { wch: 40 }];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Programación');
   XLSX.writeFile(wb, `programacion_${norm(cl.nombre).replace(/ /g, '_')}${r ? '_' + norm(r.nombre).replace(/ /g, '_') : ''}.xlsx`);
 }
 function programacionImprimible(cl, filas, r) {
+  filas = filas.map(x => Object.assign({}, x, { rec: sesionRec(cl.id, x.f) || x.rec })); // lo último guardado, aunque no se haya repintado
   return `<div class="report prog-print"><h1>Programación de aula · ${esc(cl.nombre)}</h1><p class="muted">${[cfg().profesor, cfg().centro, r ? r.nombre : 'Curso ' + (cfg().curso || '')].filter(Boolean).map(esc).join(' · ')}</p>
     <table><thead><tr><th>Nº</th><th>Ev.</th><th>Fecha</th><th>UD</th><th>Descripción</th><th>Valoración</th><th>Observaciones</th></tr></thead><tbody>
-    ${filas.map(({ f, rec, num }) => { const v = valoracion(rec.val); return `<tr><td>${num || '—'}</td><td>${esc(evCorta(f))}</td><td>${esc(f.split('-').reverse().join('/'))}</td><td>${esc(rec.ud || '')}</td><td>${rec.sinClase ? '<i>No hubo clase.</i> ' : ''}${esc(rec.desc || '')}</td><td>${v ? `${v.v} ${esc(v.t)}` : ''}</td><td>${esc(rec.obs || '')}</td></tr>`; }).join('')}
+    ${filas.map(({ f, rec, num }) => { const v = valoracion(rec.val); return `<tr><td>${num || '—'}</td><td>${esc(evCorta(f))}</td><td>${esc(f.split('-').reverse().join('/'))}</td><td>${esc(rec.ud || '')}</td><td>${rec.sinClase ? '<i>No hubo clase.</i> ' : ''}${tareasDeSesion(rec).length ? `<b>Tareas:</b> ${esc(tareasDeSesion(rec).map(t => t.nombre).join('; '))}<br>` : ''}${esc(rec.desc || '')}</td><td>${v ? `${v.v} ${esc(v.t)}` : ''}</td><td>${esc(rec.obs || '')}</td></tr>`; }).join('')}
     </tbody></table></div>`;
 }
 
@@ -3573,6 +3694,26 @@ async function horaDialog({ dia, nombreFranja, fecha = null }) {
   if (r) { toast(r === 'vaciar' ? 'Franja vaciada' : r === 'quitar' ? 'Vuelve a la semana tipo' : 'Horario guardado', 'ok'); render(); }
 }
 
+/* Celdas sin franja que coinciden en hora con la franja de la fila de abajo (o de arriba) ese día:
+   se unen a ella. Así, de miércoles a viernes la 6ª ocupa también el hueco del «Recreo corto». */
+function unionesHorario(filas) {
+  const rango = n => { const fs = franjas().filter(x => norm(x.nombre) === norm(n)); return [fs.map(x => x.inicio).sort()[0], fs.map(x => x.fin).sort().slice(-1)[0]]; };
+  const u = {};
+  filas.forEach((n, i) => [1, 2, 3, 4, 5].forEach(d => {
+    if (franjaDe(n, d) || u[`${i}|${d}`]) return;
+    const [a, b] = rango(n), solapa = fr => fr && fr.inicio < b && fr.fin > a;
+    if (i + 1 < filas.length && solapa(franjaDe(filas[i + 1], d)) && !u[`${i + 1}|${d}`]) { u[`${i}|${d}`] = { span: 2, nombre: filas[i + 1] }; u[`${i + 1}|${d}`] = { skip: true }; return; }
+    if (i > 0 && solapa(franjaDe(filas[i - 1], d)) && !u[`${i - 1}|${d}`]) { u[`${i - 1}|${d}`] = { span: 2, nombre: filas[i - 1] }; u[`${i}|${d}`] = { skip: true }; }
+  }));
+  return u;
+}
+// aplica una unión al pintar una celda: devuelve '' si la celda queda tapada
+function celdaUnida(U, i, d, nombre, pinta) {
+  const x = U[`${i}|${d}`]; if (x && x.skip) return '';
+  if (x && x.span) return pinta(x.nombre).replace(/^<td( class=")?/, (m0, c) => c ? `<td rowspan="${x.span}" class="unida ` : `<td rowspan="${x.span}" class="unida"`);
+  return pinta(nombre);
+}
+
 /* ---------- pestaña Horario ---------- */
 VIEWS.horario = m => {
   const filas = filasFranjas(), res = resumenHorario();
@@ -3596,7 +3737,7 @@ VIEWS.horario = m => {
     <div class="kpis">${Object.entries(TIPOS_HORA).map(([k, v]) => `<div class="kpi" style="box-shadow:inset 3px 0 0 ${v.c}"><b>${res[k]}</b><span>${v.t === 'Lectiva' ? 'lectivas' : v.t === 'Guardia' ? 'guardias' : v.t === 'Complementaria' ? 'complementarias' : 'cargos'}</span></div>`).join('')}<div class="kpi"><b>${esc(fmtHM(res.min))}</b><span>en el centro a la semana</span></div></div></div>
   ${!filas.length ? '<div class="card empty"><h3>No hay franjas horarias</h3><p>Créalas en Ajustes para poder rellenar el horario.</p></div>' : `
   <div class="tbl-wrap"><table class="tbl hor"><thead><tr><th class="h-fr">Franja</th>${[1, 2, 3, 4, 5].map(d => `<th>${DIAS[d]}</th>`).join('')}</tr></thead>
-  <tbody>${filas.map(n => { const rec = franjas().filter(x => norm(x.nombre) === norm(n)).every(x => x.tipo === 'recreo'); return `<tr class="${rec ? 'fila-recreo' : ''}"><th class="h-fr"><b>${esc(n)}</b><small>${horasFila(n)}</small></th>${[1, 2, 3, 4, 5].map(d => celda(n, d)).join('')}</tr>`; }).join('')}</tbody></table></div>`}
+  <tbody>${(U => filas.map((n, i) => { const rec = franjas().filter(x => norm(x.nombre) === norm(n)).every(x => x.tipo === 'recreo'); return `<tr class="${rec ? 'fila-recreo' : ''}"><th class="h-fr"><b>${esc(n)}</b><small>${horasFila(n)}</small></th>${[1, 2, 3, 4, 5].map(d => celdaUnida(U, i, d, n, nn => celda(nn, d))).join('')}</tr>`; }).join(''))(unionesHorario(filas))}</tbody></table></div>`}
   ${fuera.length ? `<div class="card" style="margin-top:14px;border-color:var(--warn)"><h3>Sesiones que no encajan en ninguna franja</h3><p class="small muted">Son de tu horario anterior. Ajusta las franjas en Ajustes o bórralas.</p>${fuera.map(h => `<div class="pl-it"><div><b>${esc(DIAS[h.dia] || '')} ${esc(h.inicio || '')}–${esc(h.fin || '')}</b> · ${esc(textoHora(h))}</div><button class="btn icon ghost small" data-hdel="${h.id}" aria-label="Borrar"><i class=i-trash></i></button></div>`).join('')}</div>` : ''}`;
   m.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => horaDialog({ dia: Number(b.dataset.hd), nombreFranja: b.dataset.hf }));
   m.querySelectorAll('[data-hdel]').forEach(b => b.onclick = async () => { if (await confirmDlg('¿Borrar esta sesión del horario?', 'Borrar', 'danger')) { del('horario', b.dataset.hdel); flush(); render(); } });
@@ -3618,7 +3759,9 @@ function horarioImprimible() {
   const c = cfg(), res = resumenHorario();
   return `<div class="report hor-print"><h1>Horario${c.profesor ? ' · ' + esc(c.profesor) : ''}</h1><p class="muted">${[c.centro, c.curso ? 'Curso ' + c.curso : ''].filter(Boolean).map(esc).join(' · ')}</p>
   <table><thead><tr><th>Franja</th>${[1, 2, 3, 4, 5].map(d => `<th>${DIAS[d]}</th>`).join('')}</tr></thead><tbody>
-  ${horarioMatriz().map(([n, ...cs]) => `<tr><th>${esc(n)}</th>${cs.map(x => !x ? '<td class="nada"></td>' : `<td style="border-left:3px solid ${x.h ? TIPOS_HORA[tipoHora(x.h)].c : '#ddd'}"><small>${esc(x.fr.inicio)}–${esc(x.fr.fin)}</small>${x.h ? `<b>${esc(textoHora(x.h))}</b>${lugarHora(x.h) ? `<small>${esc(lugarHora(x.h))}</small>` : ''}` : ''}</td>`).join('')}</tr>`).join('')}
+  ${(() => { const M = horarioMatriz(), U = unionesHorario(M.map(r => r[0])), porNombre = Object.fromEntries(M.map(r => [r[0], r.slice(1)]));
+    const pinta = (nn, d) => { const x = porNombre[nn][d - 1]; return !x ? '<td class="nada"></td>' : `<td style="border-left:3px solid ${x.h ? TIPOS_HORA[tipoHora(x.h)].c : '#ddd'}"><small>${esc(x.fr.inicio)}–${esc(x.fr.fin)}</small>${x.h ? `<b>${esc(textoHora(x.h))}</b>${lugarHora(x.h) ? `<small>${esc(lugarHora(x.h))}</small>` : ''}` : ''}</td>`; };
+    return M.map(([n], i) => `<tr><th>${esc(n)}</th>${[1, 2, 3, 4, 5].map(d => celdaUnida(U, i, d, n, nn => pinta(nn, d))).join('')}</tr>`).join(''); })()}
   </tbody></table><p class="muted">Lectivas: ${res.lectiva} · Guardias: ${res.guardia} · Complementarias: ${res.complementaria} · Cargos: ${res.cargo} · ${esc(fmtHM(res.min))} a la semana</p></div>`;
 }
 
@@ -3669,18 +3812,19 @@ function calendarioSemana(m) {
   const enFranja = (e, fr) => e.hora && fr && e.hora >= fr.inicio && e.hora < fr.fin;
   const evChip = e => `<span class="cal-ev" data-ev="${e.id}" data-f="${e.fecha}" style="--ev:${tipoEv(e.tipo).c}" role="button" tabindex="0">${e.hora ? `<i>${esc(e.hora)}</i> ` : ''}${esc(tituloEv(e))}</span>`;
   const titulo = `${fmtDate(dias[0], { day: 'numeric', month: 'short' })} – ${fmtDate(dias[4], { day: 'numeric', month: 'short', year: 'numeric' })}`;
-  const cab = dias.map(f => { const t = tipoDia(f, mapa, c), x = mapa[f]; return `<th class="${f === hoy ? 'hoy' : ''} ${TIPOS_DIA[t] ? 'nl-' + TIPOS_DIA[t].c : ''}"><button data-sdia="${f}" title="Ver o añadir eventos">${esc(fmtDate(f, { weekday: 'short', day: 'numeric' }))}</button>${x ? `<small>${esc(x.motivo || TIPOS_DIA[t].t)}</small>` : ''}</th>`; }).join('');
+  const cab = dias.map(f => { const t = tipoDia(f, mapa, c), x = mapa[f]; return `<th class="${f === hoy ? 'hoy' : f === proxF ? 'hoy proxima' : ''} ${TIPOS_DIA[t] ? 'nl-' + TIPOS_DIA[t].c : ''}"><button data-sdia="${f}" title="Ver o añadir eventos">${esc(fmtDate(f, { weekday: 'short', day: 'numeric' }))}</button>${x ? `<small>${esc(x.motivo || TIPOS_DIA[t].t)}</small>` : ''}</th>`; }).join('');
   // eventos sin hora o fuera de las franjas
   const sueltos = dias.map(f => { const frs = franjasDia(weekday(f)); return evDe(f).filter(e => !frs.some(fr => enFranja(e, fr))); });
   const filaSueltos = sueltos.some(l => l.length) ? `<tr class="sem-sueltos"><th class="h-fr"><b>Eventos</b><small>sin hora o fuera del horario</small></th>${sueltos.map(l => `<td>${l.map(evChip).join('')}</td>`).join('')}</tr>` : '';
-  const cuerpo = filas.map(n => `<tr><th class="h-fr"><b>${esc(n)}</b></th>${dias.map(f => {
+  const U = unionesHorario(filas);
+  const cuerpo = filas.map((n0, i) => `<tr><th class="h-fr"><b>${esc(n0)}</b></th>${dias.map(f => celdaUnida(U, i, weekday(f), n0, n => {
     const fr = franjaDe(n, weekday(f)); if (!fr) return '<td class="h-nada"></td>';
     const t = tipoDia(f, mapa, c), nl = !!TIPOS_DIA[t];
     const h = nl ? null : jornadaDia(f).find(x => x.franjaId === fr.id), libre = live('cambiosHorario').find(x => x.fecha === f && x.franjaId === fr.id && x.tipo === 'libre');
     const evs = evDe(f).filter(e => enFranja(e, fr));
     const contenido = h ? `<span class="sem-h" style="--ev:${TIPOS_HORA[tipoHora(h)].c}"><b>${esc(textoHora(h))}</b>${h.puntual ? '<small>Cambio de este día</small>' : lugarHora(h) ? `<small>${esc(lugarHora(h))}</small>` : ''}</span>` : libre ? `<span class="sem-h libre"><b>Sin actividad</b><small>${esc(libre.nota || 'Cambio de este día')}</small></span>` : '';
     return `<td class="sem-c ${nl ? 'nl' : ''} ${fr.tipo === 'recreo' ? 'recreo' : ''}"><div class="sem-in">${nl ? '' : `<button class="sem-cambio" data-cf="${f}" data-cn="${esc(n)}" aria-label="Cambiar ${esc(n)} solo este día"><small>${esc(fr.inicio)}</small>${contenido}</button>`}${evs.map(evChip).join('')}</div></td>`;
-  }).join('')}</tr>`).join('');
+  })).join('')}</tr>`).join('');
   m.innerHTML = `<div class="view-h"><h2>Calendario</h2>
     <div class="seg"><button data-cmodo="mes">Mes</button><button class="on">Semana</button></div>
     <div class="cal-nav"><button class="btn icon" id="semPrev" aria-label="Semana anterior">‹</button><span class="cal-mes">${esc(titulo)}</span><button class="btn icon" id="semNext" aria-label="Semana siguiente">›</button></div>
@@ -3722,11 +3866,11 @@ async function importarProgramacion(cl) {
   const sn = wb.SheetNames.find(n => norm(n) === norm(cl.nombre)) || wb.SheetNames.find(n => /programaci|planificaci/.test(norm(n))) || wb.SheetNames[0];
   const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: true });
   const CLAVES = { n: ['n sesion', 'no sesion', 'n', 'no', 'sesion', 'num', 'numero'], f: ['fecha', 'data', 'dia fecha'], ud: ['ud', 'unidad', 'unidad didactica', 'unidade', 'unidade didactica', 'tema'],
-    d: ['descripcion', 'planificacion', 'contenido', 'contenidos', 'actividades', 'actividad', 'tarea', 'tareas', 'que se hace', 'sesion prevista'], v: ['valoracion', 'valoracion de la sesion', 'valoracion da sesion'], o: ['observaciones', 'observacions', 'notas'] };
-  const hi = aoa.slice(0, 15).findIndex(r => r.some(c => [...CLAVES.d, ...CLAVES.ud, ...CLAVES.f].includes(norm(c))));
+    d: ['descripcion', 'planificacion', 'contenido', 'contenidos', 'actividades', 'actividad', 'que se hace', 'sesion prevista'], t: ['tareas', 'tarea', 'tareas del trimestre'], v: ['valoracion', 'valoracion de la sesion', 'valoracion da sesion'], o: ['observaciones', 'observacions', 'notas'] };
+  const hi = aoa.slice(0, 15).findIndex(r => r.some(c => [...CLAVES.d, ...CLAVES.ud, ...CLAVES.f, ...CLAVES.t].includes(norm(c))));
   if (hi < 0) { toast('<i class=i-alert></i> No encuentro las columnas. Usa títulos como Fecha, Nº sesión, UD, Descripción, Valoración y Observaciones.', 'err', null, 7000); return; }
   const cab = aoa[hi].map(norm), col = k => cab.findIndex(c => CLAVES[k].includes(c));
-  const ix = { n: col('n'), f: col('f'), ud: col('ud'), d: col('d'), v: col('v'), o: col('o') };
+  const ix = { n: col('n'), f: col('f'), ud: col('ud'), d: col('d'), v: col('v'), o: col('o'), t: col('t') };
   const filas = filasProgramacion(cl), porNum = {};
   filas.forEach(x => { if (!x.k) return; const ini = parseInt(String(x.num), 10); for (let t = 0; t < x.k; t++) porNum[ini + t] = x.f; });
   const valDe = v => { const t = norm(v); if (!t) return ''; const n = parseInt(t, 10); if (n >= 1 && n <= 5) return n; return VAL_VOZ[t] || VAL_VOZ[t.split(' ')[0]] || ''; };
@@ -3734,7 +3878,8 @@ async function importarProgramacion(cl) {
   for (const r of aoa.slice(hi + 1)) {
     const g = k => ix[k] >= 0 ? r[ix[k]] : '';
     const desc = txt(g('d')), ud = txt(g('ud')), obs = txt(g('o')), val = valDe(g('v')), nTxt = txt(g('n'));
-    if (!desc && !ud && !obs && !val) continue;
+    const tars = txt(g('t')).split(/[;\n]+/).map(x => x.trim()).filter(Boolean);
+    if (!desc && !ud && !obs && !val && !tars.length) continue;
     leidas++;
     let f = ix.f >= 0 ? celdaFecha(g('f')) : '';
     const n = parseInt(nTxt, 10);
@@ -3742,7 +3887,8 @@ async function importarProgramacion(cl) {
     if (!f && ix.f < 0 && !(n > 0)) { seq++; f = porNum[seq] || ''; }
     if (n > 0) seq = n;
     if (!f) { sinSitio++; continue; }
-    const d = datos[f] || (datos[f] = { desc: [], ud: '', obs: [], val: '', sinClase: false });
+    const d = datos[f] || (datos[f] = { desc: [], ud: '', obs: [], val: '', sinClase: false, tareas: [] });
+    tars.forEach(x => { if (!d.tareas.includes(x)) d.tareas.push(x); });
     if (desc) d.desc.push(desc); if (obs) d.obs.push(obs); if (ud && !d.ud) d.ud = ud; if (val) d.val = val;
     if (/sin clase|no hubo/.test(norm(nTxt))) d.sinClase = true;
   }
@@ -3764,25 +3910,90 @@ async function importarProgramacion(cl) {
     const ex = sesionRec(cl.id, f) || {}, d = datos[f], nuevo = Object.assign({ claseId: cl.id, fecha: f }, ex);
     const pon = (k, v) => { if (v === '' || v == null) return; if (r === 'todo' || !ex[k]) nuevo[k] = v; };
     pon('desc', d.desc.join('\n')); pon('ud', d.ud); pon('obs', d.obs.join('\n')); pon('val', d.val);
+    if (d.tareas.length && (r === 'todo' || !(ex.tareas || []).length)) nuevo.tareas = d.tareas.map(nombre => tareaPorNombre(cl, nombre, f, d.ud).id);
     if (d.sinClase) nuevo.sinClase = true;
     put('sesiones', nuevo);
   }
   await flush(); toast(`Programación importada: ${fechas.length} sesiones`, 'ok'); UI.sub.progEv = 'todo'; UI.sub.progFecha = fechas[0]; render();
 }
 
-// Asistencia en un día sin hora de esa clase: aviso y acceso al día de clase anterior o siguiente
-function asistenciaSinClase(m, cl, f, head) {
-  const buscar = paso => { let d = f; for (let i = 0; i < 60; i++) { d = addDays(d, paso); if (tipoDia(d) === 'lectivo' && sesionesClaseDia(cl.id, d).length) return d; } return null; };
-  const ant = buscar(-1), sig = buscar(1), fest = esFestivo(f), dS = weekday(f);
-  const motivo = dS > 5 ? 'Es fin de semana.' : fest ? `${fest.motivo || 'Día no lectivo'}: no hay clase.` : `Según tu horario, ${cl.nombre} no tiene clase los ${DIAS[dS].toLowerCase()}.`;
-  const corta = d => fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' });
-  m.innerHTML = head + `</div><div class="card empty" style="text-align:center"><h3>No hay clase este día</h3><p>${esc(motivo)}</p>
-    <div class="btn-row" style="justify-content:center">${ant ? `<button class="btn" data-ir="${ant}">‹ ${esc(corta(ant))}</button>` : ''}${sig ? `<button class="btn primary" data-ir="${sig}">${esc(corta(sig))} ›</button>` : ''}</div>
-    ${!horasClase(cl.id).length ? `<p class="small" style="margin-top:12px">Esta clase no está en tu horario. <button class="btn small ghost" data-irh>Añadirla en Horario</button></p>` : '<p class="small muted" style="margin-top:12px">Si un día excepcional hay clase (un cambio de hora), añádela en Hoy con el lápiz de esa franja («Cambiar solo este día»).</p>'}</div>`;
-  m.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { UI.fecha = b.dataset.ir; UI.sub.sesion = null; render(); });
-  const h = $('[data-irh]', m); if (h) h.onclick = () => go('horario');
-  m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { UI.sub.asisModo = b.dataset.m; render(); });
-  bindComunes(m);
+
+/* ============================ TAREAS DE LA PROGRAMACIÓN ============================
+   Banco de tareas por materia (compartido por todos los grupos de esa materia), con su
+   UD y su evaluación. En cada sesión se marcan las que se trabajan (sesiones.tareas). */
+const materiaKey = cl => norm(cl.materia || cl.nombre);
+const tareasMateria = cl => live('tareas').filter(t => t.materia === materiaKey(cl)).sort((a, b) => (a.orden || 0) - (b.orden || 0) || a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
+const clasesMateria = cl => clases().filter(c => materiaKey(c) === materiaKey(cl));
+const tareasDeSesion = rec => (rec.tareas || []).map(id => get('tareas', id)).filter(Boolean);
+function tareaPorNombre(cl, nombre, f, ud = '') {
+  const ex = tareasMateria(cl).find(t => norm(t.nombre) === norm(nombre)); if (ex) return ex;
+  const ev = evalDe(f);
+  return put('tareas', { materia: materiaKey(cl), materiaNombre: cl.materia || cl.nombre, nombre, ud, evId: ev ? ev.id : '', orden: tareasMateria(cl).length });
+}
+function tareasCeldaHTML(cl, f, rec) {
+  const sel = tareasDeSesion(rec), ev = evalDe(f), todas = tareasMateria(cl);
+  const delEv = todas.filter(t => !t.evId || !ev || t.evId === ev.id), otras = sel.filter(t => !delEv.includes(t));
+  const casilla = t => `<label class="tsel-it"><input type="checkbox" data-tarea="${t.id}" ${sel.includes(t) ? 'checked' : ''}><span>${esc(t.nombre)}${t.ud ? ` <small>${esc(t.ud)}</small>` : ''}</span></label>`;
+  return `<div class="pr-tareas">${sel.map(t => `<span class="tarea-chip">${esc(t.nombre)}</span>`).join('')}
+    <details class="tsel"><summary>${sel.length ? 'Cambiar tareas' : '＋ Tareas'}</summary><div class="tsel-pop">
+      ${delEv.length ? `<div class="tsel-l">${delEv.map(casilla).join('')}</div>` : `<p class="small muted" style="margin:2px 0 6px">No hay tareas${ev ? ' de la ' + esc(ev.nombre) : ''}.</p>`}
+      ${otras.length ? `<div class="small muted">De otras evaluaciones</div><div class="tsel-l">${otras.map(casilla).join('')}</div>` : ''}
+      <div class="tsel-new"><input type="text" placeholder="Nueva tarea…" aria-label="Nueva tarea"><button class="btn small" data-tnueva>Añadir</button></div>
+      <button class="btn small ghost" data-tgest>Gestionar tareas…</button></div></details></div>`;
+}
+function bindTareasCeldas(m, cl) {
+  const guardar = (f, ids) => { const ex = sesionRec(cl.id, f); put('sesiones', Object.assign({ claseId: cl.id, fecha: f }, ex || {}, { tareas: ids })); flush(); };
+  const refrescar = (td, f) => { const abierto = !!td.querySelector('details[open]'); td.querySelector('.pr-tareas').outerHTML = tareasCeldaHTML(cl, f, sesionRec(cl.id, f) || {}); if (abierto) td.querySelector('details').open = true; };
+  m.querySelectorAll('.prog td.c-desc').forEach(td => {
+    const f = td.closest('tr').dataset.f;
+    td.addEventListener('change', e => {
+      if (!e.target.dataset.tarea) return;
+      const ids = [...td.querySelectorAll('[data-tarea]:checked')].map(x => x.dataset.tarea);
+      guardar(f, ids); refrescar(td, f);
+    });
+    td.addEventListener('click', e => {
+      if (e.target.closest('[data-tgest]')) { gestionarTareas(cl); return; }
+      if (e.target.closest('[data-tnueva]')) {
+        const inp = td.querySelector('.tsel-new input'), nombre = inp.value.trim(); if (!nombre) { inp.focus(); return; }
+        const t = tareaPorNombre(cl, nombre, f, (td.closest('tr').querySelector('input[data-k=ud]') || {}).value || '');
+        const ids = [...new Set([...((sesionRec(cl.id, f) || {}).tareas || []), t.id])]; guardar(f, ids); refrescar(td, f);
+        const ni = td.querySelector('.tsel-new input'); if (ni) ni.focus();
+      }
+    });
+    td.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.tsel-new')) { e.preventDefault(); td.querySelector('[data-tnueva]').click(); } });
+    td.addEventListener('toggle', e => { if (e.target.open) m.querySelectorAll('details.tsel[open]').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
+  });
+}
+// Submenú de Programación: el banco de tareas de la materia, agrupado por evaluación
+async function gestionarTareas(cl) {
+  const evs = evaluaciones(), grupos = clasesMateria(cl).map(c => c.grupo || c.nombre);
+  const usos = id => live('sesiones').filter(x => x.claseId === cl.id && (x.tareas || []).includes(id)).length;
+  const pintar = w => {
+    const todas = tareasMateria(cl);
+    const bloques = [...evs.map(e => ({ id: e.id, nombre: e.nombre })), { id: '', nombre: 'Sin evaluación' }]
+      .map(b => ({ b, l: todas.filter(t => (t.evId || '') === b.id || (b.id === '' && t.evId && !evs.some(e => e.id === t.evId))) }))
+      .filter(x => x.b.id || x.l.length);
+    const act = evalActual();
+    $('#tgBody', w).innerHTML = bloques.map(({ b, l }) => `<section class="tg-b ${act && act.id === b.id ? 'actual' : ''}"><h4>${esc(b.nombre)}${act && act.id === b.id ? ' <span class="badge info">actual</span>' : ''} <span class="muted small">(${l.length})</span></h4>
+      ${l.map(t => `<div class="fld-row tg-row" data-id="${t.id}"><label class="fld"><span>Tarea</span><input type="text" data-k="nombre" value="${esc(t.nombre)}"></label><label class="fld fld-ud"><span>UD</span><input type="text" data-k="ud" value="${esc(t.ud || '')}" list="udList2"></label><label class="fld"><span>Evaluación</span><select data-k="evId">${evs.map(e => `<option value="${e.id}" ${t.evId === e.id ? 'selected' : ''}>${esc(e.nombre)}</option>`).join('')}<option value="" ${!t.evId ? 'selected' : ''}>Sin evaluación</option></select></label><span class="small muted tg-uso">${usos(t.id)} ses.</span><button class="btn ghost small icon" data-tdel="${t.id}" aria-label="Borrar tarea" style="color:var(--bad)"><i class=i-trash></i></button></div>`).join('')}
+      <button class="btn small" data-tadd="${b.id}"><i class=i-plus></i> Añadir tarea${b.id ? ' a la ' + esc(b.nombre) : ''}</button></section>`).join('');
+  };
+  await modal({
+    title: `<i class=i-list></i> Tareas de ${esc(cl.materia || cl.nombre)}`, wide: true,
+    body: `<p class="small muted" style="margin-top:0">Compartidas por todos los grupos de esta materia${grupos.length > 1 ? ` (${grupos.map(esc).join(', ')})` : ''}. En cada sesión de la programación las marcas con el desplegable «Tareas». La cifra «ses.» indica en cuántas sesiones de ${esc(cl.grupo || cl.nombre)} está marcada.</p>
+      <datalist id="udList2">${[...new Set(live('sesiones').filter(x => x.ud).map(x => x.ud).concat(tareasMateria(cl).map(t => t.ud).filter(Boolean)))].map(u => `<option value="${esc(u)}">`).join('')}</datalist><div id="tgBody"></div>`,
+    buttons: [{ label: 'Cerrar', cls: 'primary', value: 'ok' }],
+    onOpen: w => {
+      pintar(w); const sa = w.querySelector('.tg-b.actual'); if (sa && sa.previousElementSibling) sa.scrollIntoView({ block: 'start' });
+      w.addEventListener('change', e => { const row = e.target.closest('.tg-row'), k = e.target.dataset.k; if (!row || !k) return; const t = get('tareas', row.dataset.id); if (k === 'nombre' && !e.target.value.trim()) { e.target.value = t.nombre; return; } put('tareas', Object.assign({}, t, { [k]: e.target.value.trim() })); flush(); if (k === 'evId') pintar(w); });
+      w.addEventListener('click', async e => {
+        const a = e.target.closest('[data-tadd]'), d = e.target.closest('[data-tdel]');
+        if (a) { const t = put('tareas', { materia: materiaKey(cl), materiaNombre: cl.materia || cl.nombre, nombre: 'Nueva tarea', ud: '', evId: a.dataset.tadd, orden: tareasMateria(cl).length }); flush(); pintar(w); const inp = w.querySelector(`.tg-row[data-id="${t.id}"] input[data-k=nombre]`); if (inp) { inp.focus(); inp.select(); } }
+        if (d) { const t = get('tareas', d.dataset.tdel); const n = live('sesiones').filter(x => (x.tareas || []).includes(t.id)).length; if (!n || await confirmDlg(`«${esc(t.nombre)}» está marcada en ${n} sesiones. ¿Borrarla? Se quitará de esas sesiones.`, 'Borrar', 'danger')) { live('sesiones').filter(x => (x.tareas || []).includes(t.id)).forEach(x => put('sesiones', Object.assign({}, x, { tareas: x.tareas.filter(i => i !== t.id) }))); del('tareas', t.id); flush(); pintar(w); } }
+      });
+    }
+  });
+  if (UI.view === 'programacion') render();
 }
 
 </script>

@@ -1,0 +1,13 @@
+CUADERNO DE AULA · versión para tablet
+
+Para actualizar la app en GitHub Pages:
+1. Abre tu repositorio en github.com.
+2. "Add file" → "Upload files" y arrastra TODO el contenido de esta carpeta
+   (index.html, sw.js, manifest.webmanifest, _headers y la carpeta icons).
+   Sustituye los archivos que ya estaban.
+3. "Commit changes". En uno o dos minutos la web se actualiza.
+4. En la tablet, abre la app con conexión: se actualiza sola la próxima vez
+   que la abras (si no, ciérrala del todo y vuelve a abrirla).
+
+Tus datos no se borran al actualizar: viven en la tablet, no en estos archivos.
+Aun así, guarda antes una copia (.cuaderno) por si acaso.
